@@ -1,0 +1,43 @@
+name: Verify Clifford Hierarchy n_min = 7
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  python-exact-and-interval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install test dependencies
+        run: pip install pytest mpmath
+      - name: Verify AST=(0,0,0) zero-float discipline
+        run: python3 scripts/check_ast_zero_float.py
+      - name: Run full exact and 85-dps interval test suite
+        run: pytest -W error -v tests/test_all.py
+
+  lean4-pure-init:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan and Lean 4.36.0
+        run: |
+          curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - name: Build pure-Init Lean 4 library (zero Mathlib, warnings as errors)
+        working-directory: lean
+        run: lake build --wfail
+      - name: Audit axioms (must be strictly within {propext, Quot.sound})
+        working-directory: lean
+        run: |
+          out=$(lake env lean CliffordNMin7/AuditAxioms.lean)
+          echo "$out"
+          if echo "$out" | grep -E "sorryAx|Classical\.choice|Lean\.ofReduceBool|Lean\.trustCompiler"; then
+            echo "FORBIDDEN AXIOM DETECTED"
+            exit 1
+          fi

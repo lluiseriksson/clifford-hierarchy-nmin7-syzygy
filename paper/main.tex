@@ -1,0 +1,901 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Pn}{\mathcal{P}_n}
+\newcommand{\Ck}[1]{\mathcal{C}_{#1}}
+\newcommand{\SC}{\mathrm{SC}}
+\newcommand{\GSC}{\mathrm{GSC}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\Perm}{\mathrm{Perm}}
+\newcommand{\diag}{\mathrm{diag}}
+\newcommand{\spn}{\mathrm{span}}
+\newcommand{\vol}{\mathrm{vol}}
+\newcommand{\cZ}{\mathcal{Z}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\iot}{\iota}
+
+\title{\textbf{Exterior Syzygy Cohomology, Universal Vanishing, and the Klein-Quadric Threshold of the Third Level of the Clifford Hierarchy}}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We introduce a finite-field exterior-algebraic invariant, \emph{exterior syzygy cohomology} $\cH(W) = \cZ(W)/\cB(W)$, governing monomial third-level unitaries $U = U_{\mu_W} D \in \Ck{3}(n)$ whose permutation part is a quadratic shear $\mu_W(u, v) = (u, v \oplus q(u))$ determined by an $s$-dimensional subspace $W = \spn(Q_0, \dots, Q_{s-1}) \subseteq \Lambda^2(\F_2^r)$ ($r + s = n$). This framework yields a uniform, coordinate-free structural theory explaining why the semi-Clifford threshold of the third level of the Clifford hierarchy sits at
+\[
+  n_{\min}(3) \coloneqq \min\bigl\{n \ge 1 : \Ck{3}(n) \setminus \SC(n) \neq \varnothing\bigr\} = 7,
+\]
+independently confirming the recent resolution of $\Ck{3}(6) \subseteq \SC(6)$ by Wang and Zhang (arXiv:2610.06402, October 2026) and the $n \le 5$ classification of Anderson, Connelly, and Lovejoy-Johnson (arXiv:2507.14370), while establishing new all-$r$ vanishing theorems and an exact geometric classification at $n = 7$.
+
+First, we prove a universal all-$n$ \emph{Monomial Phase Quantization} result (Proposition~\ref{thm:quantization}): every diagonal factor $D = \diag(e^{i\theta(x)})$ with $U_\pi D \in \Ck{3}(n)$ ($\pi(0) = 0$, $\theta(0) = 0$) is quantized to eighth roots of unity, $\theta(x) \in \frac{\pi}{4}\Z \pmod{2\pi}$, eliminating all continuous phase parameters. Second, we give a self-contained CSS-Lagrangian factorization showing that any third-level permutation stabilized by a CSS Lagrangian subgroup factors as $U_{\phi_1} U_{\mu_W} U_{\phi_2}$ with \emph{Clifford permutations} $U_{\phi_1}, U_{\phi_2}$ (zero Hadamards), preserving diagonality of $D$. Third, combining symplectic intertwining with exact $\Z/8\Z$ finite-difference integration, we prove universal target-block vanishing ($R^{(v_j)}_{vv} = 0$ for all $r, s$) and universal $uv$-block rigidity ($R^{(v_j)}_{uv} = 0$ for all $s \le 2$ with arbitrary $r \ge 2$, for $(r, s) = (3, 3)$, and for all six $\GL(4,2)$ orbits at $(r, s) = (4, 3)$), reducing the control-block phase data $(R_0, \dots, R_{s-1}) \in \Lambda^2(\F_2^r)^s$ to an exterior syzygy cocycle $\sum_{j=0}^{s-1} (\iot_v R_j) \wedge Q_j = \iot_v F_4$ ($\forall v \in \F_2^r$). Every symmetric coboundary $(R_0, \dots, R_{s-1}) \in \cB(W)$ lifts directly to an $n$-dimensional Lagrangian Pauli subgroup $L_M \subseteq \ker\Phi_U$, certifying $U \in \SC(n)$ whenever $\cH(W) = 0$. Fourth, using a constructive weight-$\le 2$ base-point lemma and Cartan's lemma over $\F_2$, we prove that $\cH(W) = 0$ for all $s = 1$ ($r \ge 2$), all $s = 2$ ($r \ge 2$), and all $r \le 3$, which yields semi-Cliffordness for every shear-diagonal gate $U_{\mu_W} D \in \Ck{3}(r+s)$ with $r + s \le 6$ as well as arbitrarily many qubits with $s \le 2$.
+
+At the exact threshold $(r, s) = (4, 3)$, we prove a sharp Klein-quadric dichotomy across all $1{,}395$ three-planes $W \subseteq \Lambda^2(\F_2^4)$: $\dim_{\F_2}\cH(W) = 1$ if and only if $W$ is Lagrangian for the Pfaffian symplectic form $\omega_{\mathrm{Pf}}(A, B) = A \wedge B$ ($135$ subspaces in three $\GL(4,2)$ orbits), and $\dim_{\F_2}\cH(W) = 0$ otherwise ($1{,}260$ subspaces in three orbits). All three Lagrangian orbits lift to explicit order-$4$ unitaries in $\Ck{3}(7) \setminus \SC(7)$ with $\dim\ker\Phi_U = 4 < 7$ and $U^\dagger \notin \Ck{3}(7)$, including a compact six-gate witness $U_7^\star$ on the $\alpha$-plane orbit explicitly CNOT-conjugate to the seven-gate Gottesman-Mochon unitary, as well as a second $\mathrm{CCCZ}$-free witness on the mixed Lagrangian orbit. All core exterior-algebraic theorems, the abstract torsion core of phase quantization, the linear-algebra steps of $R_{vv} = 0$ and coboundary-to-Lagrangian isotropy, rank-$6$ pairwise isotropy of the five six-qubit CSS subgroups, the full $1{,}395$-subspace Klein-quadric dichotomy (\texttt{isLag} iff $\dim\cH = 1$), and the $128$-state signed-permutation witness checks are machine-checked by a pure-Init Lean~4.36.0 library ($97$ public theorem declarations, comprising $40$ audited headline theorems and $57$ helper lemmas, plus $2$ private Boolean helpers; zero Mathlib, zero \texttt{sorry}, zero \texttt{Classical.choice}, zero \texttt{native\_decide}), paired with exact zero-float integer and $85$-digit interval-arithmetic Python verifiers.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction and Main Results}
+\label{sec:intro}
+
+The Clifford hierarchy was introduced by Gottesman and Chuang~\cite{GottesmanChuang1999} to classify unitary gates amenable to fault-tolerant magic-state teleportation. For $n \ge 1$ qubits, let $\Pn = \{e^{i\alpha} P_0 \otimes \cdots \otimes P_{n-1} : \alpha \in \R,\; P_j \in \{I, X, Y, Z\}\}$ be the $n$-qubit Pauli group with arbitrary global phases. The levels of the Clifford hierarchy are defined recursively by
+\begin{equation}
+  \Ck{1}(n) \coloneqq \Pn, \qquad
+  \Ck{k+1}(n) \coloneqq \bigl\{U \in \mathrm{U}(2^n) : U P U^\dagger \in \Ck{k}(n) \text{ for all } P \in \Pn\bigr\}
+  \quad (k \ge 1).
+\end{equation}
+Thus $\Ck{2}(n)$ is the $n$-qubit Clifford group, while $\Ck{3}(n)$ contains canonical non-Clifford gates such as $T$, $\mathrm{CCZ}$, and the Toffoli gate ($\mathrm{CCX}$). A unitary $U \in \mathrm{U}(2^n)$ is \emph{semi-Clifford}, written $U \in \SC(n)$, if $U = C_L D C_R$ for $C_L, C_R \in \Ck{2}(n)$ and a computational-basis diagonal unitary $D$; it is \emph{generalized semi-Clifford}, written $U \in \GSC(n)$, if $U = C_L U_\pi D C_R$ for a computational-basis permutation $U_\pi \in \Perm(2^n)$ and a diagonal unitary $D$.
+
+Understanding which levels $\Ck{k}(n)$ consist entirely of semi-Clifford (or generalized semi-Clifford) gates has been a central structural problem since Zeng, Chen, and Chuang~\cite{ZCC2008}, who proved that $\Ck{k}(n) \subseteq \SC(n)$ for all $k \ge 1$ when $n \in \{1, 2\}$, that $\Ck{3}(3) \subseteq \SC(3)$, and that $\Ck{k}(3) \not\subseteq \SC(3)$ for all $k \ge 4$. Consequently, the minimum qubit threshold
+\[
+  n_{\min}(k) \coloneqq \min\bigl\{n \ge 1 : \Ck{k}(n) \setminus \SC(n) \neq \varnothing\bigr\}
+\]
+equals $3$ for every $k \ge 4$, leaving $k = 3$ as the unique level of the hierarchy with a finite threshold exceeding $3$. Beigi and Shor~\cite{BeigiShor2010} proved that every third-level unitary is generalized semi-Clifford ($\Ck{3}(n) \subseteq \GSC(n)$ for all $n \ge 1$) and reported a seven-qubit non-semi-Clifford third-level gate constructed by Gottesman and Mochon, showing $n_{\min}(3) \le 7$. Anderson, Connelly, and Lovejoy-Johnson~\cite{AC2025} subsequently proved that every four-qubit and every five-qubit gate in $\Ck{3}$ is semi-Clifford ($\Ck{3}(4) \subseteq \SC(4)$ and $\Ck{3}(5) \subseteq \SC(5)$, establishing $n_{\min}(3) \ge 6$). He, Robitaille, and Tan~\cite{HRT2026} completely characterized permutation gates in $\Ck{3}(n)$ via staircase Toffoli normal forms, showing that all third-level permutations on $n \le 6$ qubits are semi-Clifford while constructing an explicit seven-qubit non-semi-Clifford \emph{permutation} gate $R \in \Ck{3}(7) \cap \Perm(2^7)$ (obtained by Hadamard-conjugating the Gottesman--Mochon gate into a pure computational-basis permutation; see~\cite{HRT2026}, \texttt{arXiv:2410.11818}, Lemma~5.2 and Theorem~5.4). Recently, de Silva and Lautsch~\cite{dSL2026} refuted the generalized semi-Clifford conjecture by exhibiting a five-qubit gate $V \in \Ck{5}(5) \setminus \GSC(5)$ (which does not affect $\Ck{3}$ because $\Ck{3}(n) \subseteq \GSC(n)$ by~\cite{BeigiShor2010}), and Wang and Zhang~\cite{WangZhang2026} (October~2026) resolved the six-qubit semi-Clifford question, proving that $\Ck{k}(n) \subseteq \SC(n)$ if and only if $k \le 2$, $n \le 2$, or ($k = 3$ and $n \le 6$).
+
+The present work develops an independent, purely algebraic and exterior-cohomological theory of monomial third-level gates $U = U_{\mu_W} D \in \Ck{3}(n)$ that explains the exact mechanism behind the $n_{\min}(3) = 7$ threshold, extends within the shear-diagonal class $U_{\mu_W} D$ to arbitrary qubit counts with $s \le 2$ target qubits, and establishes an exact geometric classification at $n = 7$ on the Klein quadric.
+
+\begin{theorem}[Structural Threshold and Independent Proof of $n_{\min}(3) = 7$]
+\label{thm:main}
+Let $n = r + s \ge 1$ and let $W = \spn(Q_0, \dots, Q_{s-1}) \subseteq \Lambda^2(\F_2^r)$ be an $s$-dimensional subspace of alternating binary $2$-forms with associated quadratic shear $\mu_W(u, v) = (u, v \oplus q(u))$.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+  \item \emph{(All-$r$ semi-Cliffordness for $s \le 2$ and $r \le 3$.)} For arbitrary $r \ge 0$, if $s \le 2$ or $r \le 3$, then every diagonal unitary $D$ with $U_{\mu_W} D \in \Ck{3}(r + s)$ satisfies $U_{\mu_W} D \in \SC(r + s)$.
+  \item \emph{(Conditional derivation of $n_{\min}(3) = 7$.)} Combining the self-contained all-$r$ theorem in part~(a) with Beigi--Shor Theorem~1.1~\cite{BeigiShor2010}, the staircase normal form of He--Robitaille--Tan~\cite{HRT2026} (\texttt{arXiv:2410.11818}, Theorem~4.2), our self-contained CSS-Lagrangian factorization (Lemma~\ref{lem:css-shear}), and the exhaustive $2^{20}$ six-qubit staircase audit in Python yields $\Ck{3}(n) \subseteq \SC(n)$ for all $1 \le n \le 6$ (independently confirming~\cite{AC2025,WangZhang2026}), while $\Ck{3}(7) \setminus \SC(7) \neq \varnothing$ (originally established by Gottesman--Mochon~\cite{BeigiShor2010}) is classified geometrically across all three Lagrangian orbits on the Klein quadric at $(r, s) = (4, 3)$.
+\end{enumerate}
+\end{theorem}
+
+Our analysis rests on five structural results:
+
+\begin{enumerate}[leftmargin=*,itemsep=3pt]
+  \item \textbf{Monomial Phase Quantization (Proposition~\ref{thm:quantization}, all $n \ge 1$).}
+  Extending diagonal-gate phase quantization~\cite{CuiGottesmanKrishna2017} to arbitrary monomials $U_\pi D \in \Ck{3}(n)$ ($\pi(0) = 0$, $\theta(0) = 0$), every phase $\theta(x)$ is quantized to eighth roots of unity, $\theta(x) \in \frac{\pi}{4}\Z \pmod{2\pi}$, eliminating all continuous phase parameters.
+
+  \item \textbf{Self-Contained CSS-Lagrangian Shear Factorization (Lemma~\ref{lem:css-shear} and Proposition~\ref{prop:shear-reduction}).}
+  Any permutation $U_\pi \in \Ck{3}(n) \cap \Perm(2^n)$ stabilized by a CSS Lagrangian subgroup $L = \langle Z^a : a \in V \rangle \oplus \langle X^b : b \in V^\perp \rangle$ factors as $U_\pi = U_{\phi_1} U_{\mu_W} U_{\phi_2}$ where $U_{\phi_1}, U_{\phi_2} \in \Ck{2}(n) \cap \Perm(2^n)$ are \emph{Clifford permutations} (pure CNOT+$X$ circuits, zero Hadamards). Consequently, commuting $U_{\phi_2}$ past $D$ keeps $D$ strictly diagonal. For $n \le 6$, combining He--Robitaille--Tan's staircase normal form with our Python audit of all $2^{20}$ six-qubit staircases shows that all $614$ mismatched staircases in $\Ck{3}(6)$ are stabilized by five explicit CSS Lagrangians, supplying the CSS hypothesis of Lemma~\ref{lem:css-shear} cleanly.
+
+  \item \textbf{Target-Block Rigidity and Exterior Syzygy Cohomology $\cH(W)$ (Theorem~\ref{thm:cohomology}).}
+  For $U = U_{\mu_W} D \in \Ck{3}(r+s)$ with $D = \diag(e^{\frac{i\pi}{4}\phi(x)})$, the symplectic matrices $S(U X_{v_j} U^\dagger) = \bigl(\begin{smallmatrix} I & 0 \\ R^{(v_j)} & I \end{smallmatrix}\bigr)$ satisfy $R^{(v_j)}_{vv} = 0$ universally (all $r, s$) and $(R^{(v_j)}_{uu})_{aa} = (R^{(v_j)}_{uv})_{a,j}$ universally. Moreover, $R^{(v_j)}_{uv} = 0$ unconditionally for all $s \le 2$ (any $r \ge 2$), for $(r, s) = (3, 3)$, and for all six $\GL(4,2)$ orbits at $(r, s) = (4, 3)$. Whenever $R^{(v_j)}_{uv} = 0$, the control blocks $R_j \coloneqq R^{(v_j)}_{uu} \in \Lambda^2(\F_2^r)$ form an \emph{exterior syzygy cocycle}
+  \begin{equation}
+    \label{eq:intro-cocycle}
+    \begin{aligned}
+    (R_0, \dots, R_{s-1}) \in \cZ(W) \coloneqq \Bigl\{(R_0, \dots, R_{s-1}) \in \Lambda^2(\F_2^r)^s : \exists\, F_4 \in \Lambda^4(\F_2^r), \\
+    \sum_{j=0}^{s-1} (\iot_v R_j) \wedge Q_j = \iot_v F_4 \;\; \forall v \in \F_2^r\Bigr\}.
+    \end{aligned}
+  \end{equation}
+  The symmetric coboundary subspace $\cB(W) \coloneqq \{(\sum_{k=0}^{s-1} M_{jk} Q_k)_{j=0}^{s-1} : M \in \Sym_s(\F_2)\}$ has dimension $\binom{s+1}{2}$ and lies inside $\cZ(W)$ via the divided-power and Leibniz identities $\iot_v(Q_j^{[2]}) = (\iot_v Q_j) \wedge Q_j$ and $\iot_v(Q_j \wedge Q_k) = (\iot_v Q_j) \wedge Q_k + (\iot_v Q_k) \wedge Q_j$. Every coboundary lifts directly to an $n$-dimensional Lagrangian Pauli subgroup $L_M \subseteq \ker\Phi_U$, forcing $U \in \SC(n)$ whenever $\cH(W) \coloneqq \cZ(W) / \cB(W) = 0$.
+
+  \item \textbf{Universal Cohomology Vanishing (Theorem~\ref{thm:vanishing}).}
+  We prove by coordinate-free exterior algebra over $\F_2$ that $\cH(W) = 0$ in three universal regimes: (a) $s = 1$ for all $r \ge 2$, (b) $s = 2$ for all $r \ge 2$ (via a constructive weight-$\le 2$ base-point lemma and Cartan's lemma over $\F_2$), and (c) $r \le 3$ for all $s \le \binom{r}{2}$. Every pair $(r, s)$ with $r + s \le 6$ satisfies $r \le 3$ or $s \le 2$.
+
+  \item \textbf{Sharp Klein-Quadric Dichotomy at $(r, s) = (4, 3)$ and Explicit Seven-Qubit Witnesses (Theorems~\ref{thm:klein} and~\ref{thm:witnesses}).}
+  Across all $1{,}395$ three-dimensional subspaces $W \subseteq \Lambda^2(\F_2^4)$,
+  \begin{align*}
+    \dim_{\F_2}\cH(W) = 1 &\iff W \text{ is Lagrangian for } \omega_{\mathrm{Pf}}(A, B) \coloneqq A \wedge B \\
+    &\qquad (135 \text{ Lagrangian, } 1{,}260 \text{ non-Lagrangian}),
+  \end{align*}
+  and $\dim_{\F_2}\cH(W) = 0$ otherwise. The $135$ Lagrangian three-planes split into three $\GL(4,2)$ orbits of sizes $15$ ($\alpha$-planes, $F_4 = 0$ basis-independent), $15$ ($\beta$-planes, $F_4 = \vol_4$ basis-independent), and $105$ (mixed Lagrangians, where $F_4 \in \{0, \vol_4\}$ depends on the choice of dual Lagrangian basis because $Q_2^{[2]} = \vol_4$). All three Lagrangian orbits lift to explicit order-$4$ unitaries in $\Ck{3}(7) \setminus \SC(7)$ with $\dim\ker\Phi_U = 4 < 7$ and $U^\dagger \notin \Ck{3}(7)$, including the compact six-gate witness
+  \[
+    U_7^\star \coloneqq \mathrm{TOF}_{0,1 \to 4}\,\mathrm{TOF}_{0,2 \to 5}\,\mathrm{TOF}_{0,3 \to 6}\,
+    \mathrm{CCZ}_{2,3,4}\,\mathrm{CCZ}_{1,3,5}\,\mathrm{CCZ}_{1,2,6}
+  \]
+  on the $\alpha$-plane orbit, which is conjugated by $C = \mathrm{CNOT}_{4 \to 1}\mathrm{CNOT}_{5 \to 2}\mathrm{CNOT}_{6 \to 3}$ identically onto the seven-gate Gottesman--Mochon unitary $G_{\mathrm{GM}}$, as well as a second $\mathrm{CCCZ}$-free witness $U_7^{\mathrm{mixed}, 0}$ on the mixed Lagrangian orbit.
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Verification Architecture and Scope Transparency.}
+We draw a sharp distinction between external inputs, analytic reductions proved in Sections~\ref{sec:prelim}--\ref{sec:cohomology}, Python-certified finite enumerations, and theorems machine-checked in Lean~4. The pure-Init Lean~4.36.0 library \texttt{CliffordNMin7} ($97$ public theorem declarations, comprising $40$ audited headline theorems and $57$ helper lemmas, plus $2$ private Boolean helpers; zero Mathlib, zero \texttt{sorry}, zero \texttt{Classical.choice}, zero \texttt{native\_decide}) machine-checks: the abstract torsion-propagation core of Proposition~\ref{thm:quantization} over an additive abelian group (zero axioms), all universal all-$r$ exterior algebra, divided-power/Leibniz identities, the linear-algebra steps of $R_{vv}=0$ and coboundary-to-Lagrangian isotropy, Cartan's lemma ($s=1,2$), rank-$2$ lemma, base-point lemma, universal $uv$-rigidity ($s=1,2$), universal cohomology vanishing $\cH(W) = 0$ ($s=1$, $s=2$, $(3,3)$), full symmetric $uv$-rigidity at $(3,3)$ and on the six $(4,3)$ orbit representatives, rank-$6$ pairwise isotropy of the five six-qubit CSS subgroups $L_0, \dots, L_4$, the complete $1{,}395 = 135 + 1{,}260$ Klein-quadric dichotomy (verifying the exact equivalence \texttt{isLag == (dimH43 == 1)} on every subspace), and direct $128$-state signed-permutation witness checks for $U_7^\star$, $U_7^\beta$, $U_7^{\mathrm{mixed}}$, $U_7^{\mathrm{mixed},0}$, and our bit-level encoding of $G_{\mathrm{GM}}$. Exhaustive staircase membership/coverage ($2^{20}$ circuits, $6{,}640$ in $\Ck{3}(6)$, coverage $[60, 392, 56, 56, 50]$) and the $\GL(4,2)$ orbit-size decompositions ($105+280+210+56=651$ and $15+15+105+630+70+560=1{,}395$) are certified in our zero-float integer Python engine (\texttt{AST = (0,0,0)}), while the Hilbert-space operator semantics, Beigi--Shor factorization, staircase reduction, and $\Z/8\Z$ integration step of Theorem~\ref{thm:cohomology}(c) are established analytically on paper. Section~\ref{sec:verification} gives the complete audit ledger.
+
+\section{Preliminaries, CSS-Lagrangian Factorization, and Phase Quantization}
+\label{sec:prelim}
+
+\subsection{Symplectic Representation and Semi-Clifford Characterization}
+
+For $a, b \in \F_2^n$, write $X^a \coloneqq \bigotimes_{k=0}^{n-1} X_k^{a_k}$ and $Z^b \coloneqq \bigotimes_{k=0}^{n-1} Z_k^{b_k}$. Every Pauli operator in $\Pn$ is uniquely proportional to $P_{a,b} \coloneqq X^a Z^b$ with $(a, b) \in \F_2^{2n}$, and two Paulis satisfy $P_{a,b} P_{a',b'} = (-1)^{\omega((a,b),(a',b'))} P_{a',b'} P_{a,b}$ where
+\[
+  \omega\bigl((a, b), (a', b')\bigr) \coloneqq a \cdot b' + b \cdot a' \pmod 2
+\]
+is the standard symplectic form on $\F_2^{2n}$. A subspace $L \subseteq \F_2^{2n}$ is \emph{isotropic} if $\omega|_{L \times L} = 0$, and \emph{Lagrangian} if it is isotropic of maximal dimension $n$. A Lagrangian subspace $L \subseteq \F_2^{2n}$ is \emph{CSS} if it splits as $L = (V^\perp \times \{0\}) \oplus (\{0\} \times V)$ for some linear subspace $V \subseteq \F_2^n$ (equivalently, $L$ is generated by pure $Z$-strings $Z^a$ with $a \in V$ and pure $X$-strings $X^b$ with $b \in V^\perp$).
+
+Every Clifford gate $C \in \Ck{2}(n)$ induces a unique symplectic matrix $S(C) \in \Sp(2n, \F_2)$ determined by $C P_w C^\dagger \propto P_{S(C) w}$ for all $w \in \F_2^{2n}$, with $\ker S = \Pn$. For any third-level gate $U \in \Ck{3}(n)$, each conjugate $U P_w U^\dagger$ lies in $\Ck{2}(n)$, yielding a well-defined map
+\[
+  \Phi_U : \F_2^{2n} \longrightarrow \Sp(2n, \F_2), \qquad \Phi_U(w) \coloneqq S(U P_w U^\dagger).
+\]
+Notice that $\Phi_U(w) = I_{2n}$ if and only if $U P_w U^\dagger \in \Pn$. Because $U P_{w+w'} U^\dagger \propto (U P_w U^\dagger)(U P_{w'} U^\dagger)$ and $S$ is a group homomorphism, $\Phi_U$ is a group homomorphism from the additive group $(\F_2^{2n}, +)$ into $\Sp(2n, \F_2)$; in particular, $\ker\Phi_U \subseteq \F_2^{2n}$ is an $\F_2$-linear subspace.
+
+\begin{lemma}[Lagrangian Characterization of Semi-Clifford Unitaries]
+\label{lem:lagrangian-sc}
+A unitary $U \in \Ck{3}(n)$ is semi-Clifford if and only if $\ker\Phi_U$ contains an $n$-dimensional Lagrangian subspace $L \subseteq \F_2^{2n}$.
+\end{lemma}
+
+\begin{proof}
+If $U = C_L D C_R \in \SC(n)$, let $A_Z \coloneqq \{0\} \times \F_2^n$ be the $n$-dimensional Lagrangian subspace corresponding to computational-basis $Z$-strings, and set $L \coloneqq S(C_R)^{-1} A_Z$. For every $w \in L$, $C_R P_w C_R^\dagger \propto Z^b$ commutes with the diagonal unitary $D$, so $U P_w U^\dagger \propto C_L Z^b C_L^\dagger \in \Pn$, giving $L \subseteq \ker\Phi_U$.
+
+Conversely, suppose $L \subseteq \ker\Phi_U$ is Lagrangian. Since $\Sp(2n, \F_2)$ acts transitively on Lagrangian subspaces (equivalently, $\Ck{2}(n)$ acts transitively on maximal abelian subgroups of $\Pn/\mathrm{U}(1)$), there exists $C_R \in \Ck{2}(n)$ with $S(C_R) L = A_Z$. Moreover, because $U$ preserves commutation relations, the image $L' \coloneqq \{w' \in \F_2^{2n} : U P_w U^\dagger \propto P_{w'},\; w \in L\}$ is also Lagrangian, so there exists $C_L \in \Ck{2}(n)$ with $S(C_L)^{-1} L' = A_Z$. Setting $V \coloneqq C_L^\dagger U C_R^\dagger$, we have $V Z_j V^\dagger = \pm Z^{m_j}$ for $j = 0, \dots, n-1$, where the row vectors $m_0, \dots, m_{n-1} \in \F_2^n$ form an invertible matrix $M \in \GL(n, \F_2)$ (so $m_j = M^T e_j$). Letting $U_M |x\rangle = |M x\rangle$ (a CNOT Clifford permutation satisfying $U_M Z^b U_M^\dagger = Z^{M^{-T} b}$, hence $U_M Z^{m_j} U_M^\dagger = Z^{M^{-T} M^T e_j} = Z_j$) and replacing $C_L$ with $C_L U_{M^{-1}} X^s$ for an appropriate sign-flip vector $s \in \F_2^n$, the adjusted operator $V' \coloneqq X^s U_M V$ satisfies $V' Z_j (V')^\dagger = Z_j$ for all $j$, forcing $V'$ to be diagonal in the computational basis. Hence $U \in \SC(n)$.
+\end{proof}
+
+\subsection{Monomial Splitting and Self-Contained CSS-Lagrangian Shear Reduction}
+
+By Theorem~1.1 of Beigi and Shor~\cite{BeigiShor2010}, every $U \in \Ck{3}(n)$ lies in $\GSC(n)$, so $U = C_L U_\pi D C_R$ for $C_L, C_R \in \Ck{2}(n)$, a permutation matrix $U_\pi |x\rangle = |\pi(x)\rangle$ ($\pi \in S_{2^n}$), and a diagonal unitary $D = \diag(e^{i\theta(x)})$. Absorbing $X^{\pi(0)}$ and $e^{i\theta(0)}$ into $C_L$, we may normalize $\pi(0) = 0$ and $\theta(0) = 0$. Since both $\Ck{3}(n)$ and $\SC(n)$ are invariant under left and right multiplication by $\Ck{2}(n)$, $U \in \SC(n)$ if and only if $U_\pi D \in \SC(n)$.
+
+\begin{lemma}[Monomial Splitting in $\Ck{2}(n)$ and $\Ck{3}(n)$]
+\label{lem:monomial-split}
+Let $\sigma \in S_{2^n}$ and $\Delta = \diag(e^{i\psi(y)})$.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+  \item If $U_\sigma \Delta \in \Ck{2}(n)$, then $U_\sigma \in \Ck{2}(n)$ (so $\sigma$ is an invertible $\F_2$-affine map on $\F_2^n$) and $\Delta \in \Ck{2}(n)$.
+  \item If $U_\pi D \in \Ck{3}(n)$, then $U_\pi \in \Ck{3}(n) \cap \Perm(2^n)$, and for every $i \in \{0, \dots, n-1\}$ the diagonal factor $\widetilde{D}_i \coloneqq \diag\bigl(e^{i f_i(y)}\bigr)$ with $f_i(y) \coloneqq \theta(\pi^{-1}(y) \oplus e_i) - \theta(\pi^{-1}(y)) \pmod{2\pi}$ belongs to $\Ck{2}(n)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $C = U_\sigma \Delta \in \Ck{2}(n)$. For each $j \in \{0, \dots, n-1\}$, since $\Delta$ commutes with $Z_j$, we have $C Z_j C^\dagger = U_\sigma Z_j U_\sigma^\dagger \in \Pn$. Being diagonal with entries in $\{\pm 1\}$, this Pauli must equal $(-1)^{c_j} Z^{a_j}$ for some $c_j \in \F_2$ and $a_j \in \F_2^n$. Evaluating on $|y\rangle$ gives $(\sigma^{-1}(y))_j = c_j + a_j \cdot y \pmod 2$ for all $y \in \F_2^n$. Thus $\sigma^{-1}$ (and hence $\sigma$) is an invertible $\F_2$-affine transformation of $\F_2^n$. Every invertible $\F_2$-affine permutation is a composition of CNOT and $X$ gates, so $U_\sigma \in \Ck{2}(n)$ and consequently $\Delta = U_\sigma^\dagger C \in \Ck{2}(n)$.
+
+(b) Let $U = U_\pi D \in \Ck{3}(n)$. For each $i \in \{0, \dots, n-1\}$, $U Z_i U^\dagger = U_\pi Z_i U_\pi^\dagger \in \Ck{2}(n)$ immediately. For $X_i$, direct evaluation on $|y\rangle$ gives
+\[
+  U X_i U^\dagger |y\rangle
+  = U_\pi D X_i e^{-i\theta(\pi^{-1}(y))} |\pi^{-1}(y)\rangle
+  = e^{i f_i(y)} |\sigma_i(y)\rangle,
+\]
+where $\sigma_i(y) \coloneqq \pi(\pi^{-1}(y) \oplus e_i)$ and $f_i(y) \coloneqq \theta(\pi^{-1}(y) \oplus e_i) - \theta(\pi^{-1}(y)) \pmod{2\pi}$. Thus $U X_i U^\dagger = U_{\sigma_i} \widetilde{D}_i \in \Ck{2}(n)$. Applying part~(a) gives $U_\pi X_i U_\pi^\dagger = U_{\sigma_i} \in \Ck{2}(n)$ and $\widetilde{D}_i \in \Ck{2}(n)$. Since $\{X_i, Z_i\}_{i=0}^{n-1}$ generate $\Pn$ up to phase, $U_\pi \in \Ck{3}(n)$.
+\end{proof}
+
+Crucially, to reduce a product $U_\pi D \in \Ck{3}(n)$ to a shear-diagonal gate $U_{\mu_W} D'$ without destroying diagonality of $D$, the right Clifford factor conjugating $U_\pi$ must be a \emph{Clifford permutation} (no Hadamards). The next self-contained lemma establishes that any third-level permutation stabilized by a CSS Lagrangian subgroup automatically admits such a Clifford-permutation factorization.
+
+\begin{lemma}[Self-Contained CSS-Lagrangian Shear Factorization, All $n \ge 1$]
+\label{lem:css-shear}
+Let $U_\pi \in \Ck{3}(n) \cap \Perm(2^n)$ be a third-level permutation gate. If $\ker\Phi_{U_\pi}$ contains a CSS Lagrangian subspace $L = (V^\perp \times \{0\}) \oplus (\{0\} \times V)$ with $\dim V = r_0$ and $\dim V^\perp = s_0 = n - r_0$, then there exist \emph{Clifford permutations} $U_{\phi_1}, U_{\phi_2} \in \Ck{2}(n) \cap \Perm(2^n)$ (invertible $\F_2$-affine maps, requiring only CNOT and $X$ gates) and a pure quadratic shear $\mu_W(u, v) = (u, v \oplus q(u))$ determined by linearly independent $Q_0, \dots, Q_{s-1} \in \Lambda^2(\F_2^r)$ ($r + s = n$, $s \le s_0$) such that
+\[
+  U_\pi = U_{\phi_1}\, U_{\mu_W}\, U_{\phi_2}.
+\]
+\end{lemma}
+
+\begin{proof}
+Choose $M \in \GL(n, \F_2)$ such that $M^{-T} V = \spn\{e_0, \dots, e_{r_0 - 1}\}$; then automatically $M V^\perp = \spn\{e_{r_0}, \dots, e_{n-1}\}$. Let $U_{\phi_2}$ be the CNOT Clifford permutation $x \mapsto M x$. Because $U_{\phi_2}$ maps $Z^a \mapsto Z^{M^{-T} a}$ and $X^b \mapsto X^{M b}$, the adjusted permutation $\pi' \coloneqq \pi \circ \phi_2^{-1}$ satisfies $U_{\pi'} \in \Ck{3}(n)$ and stabilizes the standard CSS Lagrangian $L_0 \coloneqq \spn\{Z_0, \dots, Z_{r_0 - 1}, X_{r_0}, \dots, X_{n-1}\}$.
+
+For each $i \in \{0, \dots, r_0 - 1\}$, $U_{\pi'} Z_i U_{\pi'}^\dagger \in \Pn$ is a diagonal $\{\pm 1\}$-matrix, hence $(-1)^{c_i} Z^{a_i}$ for linearly independent $a_0, \dots, a_{r_0 - 1} \in \F_2^n$ and $c_i \in \F_2$. Evaluating on $|y\rangle$ gives $((\pi')^{-1}(y))_i = c_i + a_i \cdot y \pmod 2$. Completing $\{a_0, \dots, a_{r_0 - 1}\}$ to a basis of $\F_2^n$ gives a left CNOT+$X$ Clifford permutation $\psi_1$ such that $\pi'' \coloneqq \psi_1 \circ \pi'$ fixes the first $r_0$ coordinates: writing $x = (u, v) \in \F_2^{r_0} \times \F_2^{s_0}$, we have $\pi''(u, v) = (u, g(u, v))$.
+
+Next, for each $j \in \{0, \dots, s_0 - 1\}$, $U_{\pi''} X_{r_0 + j} U_{\pi''}^\dagger \in \Pn$ is a permutation matrix with entries in $\{0, 1\}$, so it cannot carry any $Z$-phase factors and must be a pure $X$-Pauli $X^{(0, b_j)}$ (its $u$-part vanishes because $\pi''$ fixes $u$). Evaluating on $|u, v\rangle$ yields $g(u, v \oplus e_j) = g(u, v) \oplus b_j$ for all $(u, v)$, where $b_0, \dots, b_{s_0 - 1} \in \F_2^{s_0}$ are linearly independent (by bijectivity of $\pi''$). Hence $g(u, v) = B v \oplus f(u)$ for $B \in \GL(s_0, \F_2)$ and $f : \F_2^{r_0} \to \F_2^{s_0}$. Left-multiplying by the target-register CNOT permutation $B^{-1}$ yields $\tilde{\pi}(u, v) = (u, v \oplus \tilde{f}(u))$ with $U_{\tilde{\pi}} \in \Ck{3}(n)$.
+
+For every control bit $a \in \{0, \dots, r_0 - 1\}$, $U_{\tilde{\pi}} X_a U_{\tilde{\pi}}^\dagger \in \Ck{2}(n) \cap \Perm(2^n)$ maps $|u, v\rangle \mapsto |u \oplus e_a, v \oplus \tilde{f}(u \oplus e_a) \oplus \tilde{f}(u)\rangle$. By Lemma~\ref{lem:monomial-split}(a), each finite difference $\tilde{f}_j(u \oplus e_a) \oplus \tilde{f}_j(u)$ is affine in $u$, forcing every component $\tilde{f}_j : \F_2^{r_0} \to \F_2$ to be a Boolean polynomial of degree at most $2$. Absorbing its degree-$\le 1$ terms into a left CNOT+$X$ Clifford permutation leaves purely quadratic forms $q_0(u), \dots, q_{s_0 - 1}(u)$ corresponding to $2$-forms in $\Lambda^2(\F_2^{r_0})$. Finally, if $q_0, \dots, q_{s_0 - 1}$ are linearly dependent over $\F_2$, an invertible target-register CNOT permutation $C_{\mathrm{tgt}}$ eliminates redundant rows into idle targets via $U_{C_{\mathrm{tgt}}} U_{\tilde{\mu}} U_{C_{\mathrm{tgt}}}^{-1}$, which are relabeled as unused control coordinates (increasing $r_0$ to $r$ and decreasing $s_0$ to $s = \dim\spn(q_0, \dots, q_{s_0-1})$, with $U_{C_{\mathrm{tgt}}}^{-1}$ absorbed into $U_{\phi_1}$ and $U_{C_{\mathrm{tgt}}}$ into $U_{\phi_2}$).
+\end{proof}
+
+We recall the staircase normal form of He, Robitaille, and Tan~\cite{HRT2026}. A \emph{staircase Toffoli permutation} on $n$ qubits is a product $U_\mu = \prod_{k=2}^{n-1} U_k$ (ordered from $k = n-1$ down to $k = 2$), where each $U_k$ is a product of Toffoli gates $\mathrm{TOF}_{a, b \to k}$ with target qubit $k$ and control pairs $0 \le a < b < k$. On $n = 6$ qubits, the number of possible control pairs across targets $k = 2, 3, 4, 5$ is $\binom{2}{2} + \binom{3}{2} + \binom{4}{2} + \binom{5}{2} = 1 + 3 + 6 + 10 = 20$, giving exactly $2^{20} = 1{,}048{,}576$ staircase circuits. By Theorem~4.2 of~\cite{HRT2026} (numbering of \texttt{arXiv:2410.11818}; cf.\ the conference version TQC~2026 / \texttt{arXiv:2510.04993}), every permutation gate $U_\pi \in \Ck{3}(n) \cap \Perm(2^n)$ factors as $U_\pi = U_{\psi_1} U_\mu U_{\psi_2}$ with Clifford permutations $U_{\psi_1}, U_{\psi_2}$ and a staircase Toffoli permutation $U_\mu \in \Ck{3}(n)$.
+
+\begin{proposition}[Shear-Diagonal Normal Form for $n \le 6$]
+\label{prop:shear-reduction}
+For every $n \le 6$ and every $U \in \Ck{3}(n)$, there exist Clifford gates $C_L, C_R \in \Ck{2}(n)$, a partition $n = r + s$ ($r, s \ge 0$), a subspace $W = \spn(Q_0, \dots, Q_{s-1}) \subseteq \Lambda^2(\F_2^r)$ of linearly independent alternating $2$-forms with associated quadratic shear $\mu_W(u, v) = (u, v \oplus q(u))$, and a diagonal unitary $D' = \diag(e^{i\theta'(x)})$ with $\theta'(0) = 0$, such that
+\[
+  U = C_L\, U_{\mu_W} D'\, C_R.
+\]
+\end{proposition}
+
+\begin{proof}
+By Beigi and Shor~\cite{BeigiShor2010} (Theorem~1.1) and Lemma~\ref{lem:monomial-split}(b), $U = C_1 U_\pi D C_2$ with $U_\pi \in \Ck{3}(n) \cap \Perm(2^n)$. By Theorem~4.2 of~\cite{HRT2026} (\texttt{arXiv:2410.11818}), $U_\pi = U_{\psi_1} U_\mu U_{\psi_2}$ for Clifford permutations $U_{\psi_1}, U_{\psi_2}$ and a staircase permutation $U_\mu \in \Ck{3}(n)$ (for $n < 6$, embed $U_\mu \otimes I_{2^{6-n}}$ into $6$ qubits).
+
+Exhaustive evaluation of all $2^{20} = 1{,}048{,}576$ six-qubit staircases in \texttt{verify\_zero\_float.py} (confirming Lemma~5.3 of~\cite{HRT2026}, \texttt{arXiv:2410.11818}) finds exactly $6{,}640$ staircases in $\Ck{3}(6)$: $6{,}026$ are already mismatch-free (stabilized by a standard coordinate CSS Lagrangian) and all $614$ remaining mismatched staircases are stabilized by one of five explicit \emph{CSS} Lagrangian subgroups $L_0, \dots, L_4 \subseteq \F_2^{12}$ (each independently verified to have $\F_2$-rank~$6$ and pairwise vanishing symplectic inner product in \texttt{Staircase6.lean} as \texttt{five\_6qubit\_lagrangians\_verified}):
+\begin{align*}
+  L_0 &= \langle Z_0, Z_1, Z_2 Z_3, X_2 X_3, X_4, X_5 \rangle, &
+  L_1 &= \langle Z_0, Z_1, Z_2, Z_3 Z_4, X_3 X_4, X_5 \rangle, \\
+  L_2 &= \langle Z_0, Z_1, Z_2 Z_4, Z_3, X_2 X_4, X_5 \rangle, &
+  L_3 &= \langle Z_0, Z_1, Z_2 Z_4, Z_3 Z_4, X_2 X_3 X_4, X_5 \rangle, \\
+  L_4 &= \langle Z_0, Z_1, Z_2 Z_3, Z_4, X_2 X_3, X_5 \rangle.
+\end{align*}
+We verify that this yields a CSS Lagrangian inside $\ker\Phi_{U_\pi}$ for every $n \le 6$:
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=1pt]
+  \item \emph{Restriction from $6$ qubits to $n \le 6$ qubits:} If $U_\mu \otimes I_{2^{6-n}}$ has a CSS Lagrangian $L = (V^\perp \times \{0\}) \oplus (\{0\} \times V) \subseteq \ker\Phi_{U_\mu \otimes I} = \ker\Phi_{U_\mu} \times \F_2^{2(6-n)}$, let $A \coloneqq L \cap (\F_2^{2n} \times \{0\})$. Because $L$ is CSS, $A$ splits as $(A_X \times \{0\}) \oplus (\{0\} \times A_Z)$ with $A_X \perp A_Z$, and its symplectic complement inside $\F_2^{2n}$ equals the first-factor projection $p_1(L) = (A_Z^\perp \times \{0\}) \oplus (\{0\} \times A_X^\perp) \subseteq \ker\Phi_{U_\mu}$. Choosing any subspace $V_n \subseteq \F_2^n$ with $A_Z \subseteq V_n \subseteq A_X^\perp$ yields an $n$-qubit CSS Lagrangian $L_n \coloneqq (V_n^\perp \times \{0\}) \oplus (\{0\} \times V_n)$ satisfying $A \subseteq L_n \subseteq p_1(L) \subseteq \ker\Phi_{U_\mu}$. (Concretely, all $10$ valid staircases on $n \le 4$ qubits are already mismatch-free, while for $n = 5$ every $L_0, \dots, L_4$ isolates qubit~$5$ as the standalone generator $X_5$, so dropping $X_5$ directly gives a $5$-qubit CSS Lagrangian.)
+  \item \emph{Transport across the right Clifford permutation $U_{\psi_2}$:} Since $U_{\psi_2}$ is an affine Clifford permutation $|x\rangle \mapsto |M x \oplus c\rangle$, its symplectic matrix $S(U_{\psi_2}) = \diag(M, M^{-T})$ maps pure $X$-strings to pure $X$-strings and pure $Z$-strings to signed pure $Z$-strings. Hence $L_\pi \coloneqq S(U_{\psi_2})^{-1} L_n \subseteq \ker\Phi_{U_\pi}$ remains a CSS Lagrangian.
+\end{enumerate}
+Applying Lemma~\ref{lem:css-shear} (cf.\ also Corollary~3.7 of~\cite{HRT2026}, \texttt{arXiv:2410.11818}) to $U_\pi$ yields $U_\pi = U_{\phi_1} U_{\mu_W} U_{\phi_2}$ with \emph{Clifford permutations} $U_{\phi_1}, U_{\phi_2}$. Because $U_{\phi_2}$ is a permutation, the conjugated unitary $D' \coloneqq e^{-i\theta(\phi_2^{-1}(0))} U_{\phi_2} D U_{\phi_2}^\dagger$ remains diagonal with $\theta'(0) = 0$; absorbing $U_{\phi_1}$ into $C_1$ and $U_{\phi_2}$ into $C_2$ gives $U = C_L U_{\mu_W} D' C_R$.
+\end{proof}
+
+\subsection{Universal Phase Quantization (All \texorpdfstring{$n \ge 1$}{n >= 1})}
+
+Diagonal gates in the Clifford hierarchy have been characterized systematically via phase polynomials and finite-difference degrees by Cui, Gottesman, and Krishna~\cite{CuiGottesmanKrishna2017} and Hu, Liang, and Calderbank~\cite{HuLiangCalderbank2021}. We first record the exact normal form of diagonal Cliffords ($k = 2$) needed for our $\Z/8\Z$ integration, and then prove that \emph{every} monomial third-level gate $U_\pi D \in \Ck{3}(n)$ is automatically quantized to eighth roots of unity.
+
+\begin{lemma}[Diagonal Clifford Phase Structure]
+\label{lem:diag-clifford}
+Let $\Delta = \diag(e^{i f(y)})$ ($y \in \F_2^n$) be a diagonal unitary. Then $\Delta \in \Ck{2}(n)$ if and only if $h(y) \coloneqq f(y) - f(0) \pmod{2\pi}$ takes values in $\frac{\pi}{2}\Z \pmod{2\pi}$ and has the exact quadratic representation
+\begin{equation}
+  \label{eq:diag-clif-form}
+  h(y) \equiv \frac{\pi}{2}\sum_{a=0}^{n-1} \lambda_a y_a + \pi \sum_{0 \le a < b < n} R_{ab} y_a y_b \pmod{2\pi},
+\end{equation}
+with $\lambda_a \in \Z/4\Z$ and symmetric zero-diagonal $R_{ab} \in \F_2$ (where $y_a \in \{0, 1\}$). Its symplectic matrix is $S(\Delta) = \bigl(\begin{smallmatrix} I_n & 0 \\ R(\Delta) & I_n \end{smallmatrix}\bigr)$, where $R(\Delta)_{aa} = (\lambda_a \bmod 2)$ and $R(\Delta)_{ab} = R_{ab}$ ($a \neq b$).
+\end{lemma}
+
+\begin{proof}
+Since $\Delta$ commutes with all $Z_a$, $\Delta \in \Ck{2}(n)$ iff $\Delta X_a \Delta^\dagger \in \Pn$ for every $a \in \{0, \dots, n-1\}$. Evaluating $\Delta X_a \Delta^\dagger |y\rangle = e^{i(h(y \oplus e_a) - h(y))} |y \oplus e_a\rangle$, this operator is proportional to $X_a Z^{r^{(a)}}$ ($r^{(a)} \in \F_2^n$) iff there exists a global phase $\gamma_a \in \R / 2\pi\Z$ such that
+\begin{equation}
+  \label{eq:diag-diff}
+  h(y \oplus e_a) - h(y) \equiv \gamma_a + \pi \sum_{b=0}^{n-1} r^{(a)}_b y_b \pmod{2\pi} \qquad (\forall y \in \F_2^n).
+\end{equation}
+Adding~\eqref{eq:diag-diff} evaluated at $y = 0$ and at $y = e_a$ gives
+\[
+  0 \equiv \bigl(h(e_a) - h(0)\bigr) + \bigl(h(0) - h(e_a)\bigr) \equiv 2\gamma_a + \pi r^{(a)}_a \pmod{2\pi},
+\]
+so $2\gamma_a \in \pi\Z \pmod{2\pi}$, hence $\gamma_a = \frac{\pi}{2}\lambda_a$ for a unique $\lambda_a \in \Z/4\Z$ with $\lambda_a \equiv r^{(a)}_a \pmod 2$. Next, for any distinct $a, b$, comparing $h(e_a \oplus e_b) - h(0) = (h(e_a \oplus e_b) - h(e_b)) + (h(e_b) - h(0)) \equiv \gamma_a + \pi r^{(a)}_b + \gamma_b$ with $(h(e_a \oplus e_b) - h(e_a)) + (h(e_a) - h(0)) \equiv \gamma_b + \pi r^{(b)}_a + \gamma_a$ gives $R_{ab} \coloneqq r^{(a)}_b = r^{(b)}_a \in \F_2$.
+
+We now establish~\eqref{eq:diag-clif-form} by induction on the Hamming weight $|y|$ of $y \in \F_2^n$. For $|y| = 0$, $h(0) = 0$ trivially matches~\eqref{eq:diag-clif-form}. For the inductive step, let $y \in \F_2^n$ have $y_a = 0$ and suppose~\eqref{eq:diag-clif-form} holds at $y$. Applying~\eqref{eq:diag-diff} gives
+\begin{align*}
+  h(y \oplus e_a) &\equiv h(y) + \frac{\pi}{2}\lambda_a + \pi \sum_{b \neq a} R_{ab} y_b \\
+  &\equiv \frac{\pi}{2}\sum_{c=0}^{n-1} \lambda_c (y \oplus e_a)_c + \pi \sum_{0 \le c < d < n} R_{cd} (y \oplus e_a)_c (y \oplus e_a)_d \pmod{2\pi},
+\end{align*}
+completing the induction. In particular, every value $h(y)$ lies in $\frac{\pi}{2}\Z \pmod{2\pi}$, and $\Delta X_a \Delta^\dagger = i^{\lambda_a} X_a \prod_b Z_b^{R(\Delta)_{ab}}$ gives $S(\Delta) = \bigl(\begin{smallmatrix} I_n & 0 \\ R(\Delta) & I_n \end{smallmatrix}\bigr)$. Conversely, any diagonal unitary $\Delta$ whose phase $h(y)$ has the form~\eqref{eq:diag-clif-form} satisfies $h(y \oplus e_a) - h(y) \equiv \frac{\pi}{2}\lambda_a + \pi(\lambda_a \bmod 2)y_a + \pi\sum_{b \neq a} R_{ab} y_b \pmod{2\pi}$ (using $1 - 2 y_a \equiv 1 + 2 y_a \pmod 4$), so $\Delta X_a \Delta^\dagger = i^{\lambda_a} X_a \prod_b Z_b^{R(\Delta)_{ab}} \in \Pn$ for all $a$ and hence $\Delta \in \Ck{2}(n)$.
+\end{proof}
+
+\begin{proposition}[Monomial Phase Quantization, All $n \ge 1$]
+\label{thm:quantization}
+Let $\pi \in S_{2^n}$ be any bijection with $\pi(0) = 0$, and let $D = \diag(e^{i\theta(x)})$ with $\theta(0) = 0$. If $U_\pi D \in \Ck{3}(n)$, then
+\[
+  \theta(x) \in \frac{\pi}{4}\Z \pmod{2\pi} \qquad \text{for every } x \in \F_2^n.
+\]
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:monomial-split}(b), for every $i \in \{0, \dots, n-1\}$ the diagonal unitary $\widetilde{D}_i = \diag(e^{i f_i(y)})$ lies in $\Ck{2}(n)$, where $f_i(y) \equiv \theta(\pi^{-1}(y) \oplus e_i) - \theta(\pi^{-1}(y)) \pmod{2\pi}$. Let $c_i \coloneqq f_i(0) \equiv \theta(e_i) - \theta(0) = \theta(e_i) \pmod{2\pi}$ (using $\pi(0) = 0$ and $\theta(0) = 0$), and set $h_i(y) \coloneqq f_i(y) - c_i \pmod{2\pi}$. By Lemma~\ref{lem:diag-clifford}, $h_i(y) \in \frac{\pi}{2}\Z \pmod{2\pi}$ for all $y \in \F_2^n$.
+
+Evaluating $f_i$ at $y_i \coloneqq \pi(e_i)$ yields
+\[
+  f_i(\pi(e_i)) \equiv \theta(e_i \oplus e_i) - \theta(e_i) = -\theta(e_i) = -c_i \pmod{2\pi}.
+\]
+On the other hand, $f_i(\pi(e_i)) \equiv c_i + h_i(\pi(e_i)) \pmod{2\pi}$. Equating the two expressions gives
+\[
+  2 c_i \equiv -h_i(\pi(e_i)) \in \frac{\pi}{2}\Z \pmod{2\pi} \implies c_i \in \frac{\pi}{4}\Z \pmod{2\pi}.
+\]
+Hence every step difference $\theta(x \oplus e_i) - \theta(x) = f_i(\pi(x)) = c_i + h_i(\pi(x))$ lies in $\frac{\pi}{4}\Z \pmod{2\pi}$ for all $x \in \F_2^n$ and all $i \in \{0, \dots, n-1\}$. Inducting on the Hamming weight $|x|$ from $\theta(0) = 0$ gives $\theta(x) \in \frac{\pi}{4}\Z \pmod{2\pi}$ for all $x \in \F_2^n$.
+\end{proof}
+
+\begin{remark}
+Proposition~\ref{thm:quantization} extends the eighth-root quantization of diagonal $\Ck{3}(n)$ gates~\cite{CuiGottesmanKrishna2017} to arbitrary monomials $U_\pi D \in \Ck{3}(n)$ for \emph{every} bijection $\pi$ (not only shears). Its abstract torsion-propagation core is formalized in \texttt{PhaseQuantization.lean} over an arbitrary additive abelian group $(G, +, 0)$ with zero axioms beyond Lean's core logic.
+\end{remark}
+
+\section{Target-Block Rigidity and Exterior Syzygy Cohomology}
+\label{sec:cohomology}
+
+Fix integers $r, s \ge 0$ with $n = r + s$, and let $Q_0, \dots, Q_{s-1} \in \Lambda^2(\F_2^r)$ be linearly independent alternating bilinear $2$-forms over $\F_2$. We identify each $Q_j$ with both its symmetric zero-diagonal matrix $(Q_j)_{ab} \in \F_2$ and its Boolean quadratic form $q_j(u) = \sum_{0 \le a < b < r} (Q_j)_{ab} u_a u_b \in \F_2$, satisfying $q_j(u \oplus w) \oplus q_j(u) \oplus q_j(w) = u^T Q_j w$. We write $\mu_W(u, v) = (u, v \oplus q(u))$ for the associated involutive shear on $\F_2^r \times \F_2^s$, where $W \coloneqq \spn(Q_0, \dots, Q_{s-1}) \subseteq \Lambda^2(\F_2^r)$.
+
+\subsection{Exterior Algebra and Divided-Power Identities over \texorpdfstring{$\F_2$}{F2}}
+
+Over $\F_2$, an alternating $k$-form $\Omega \in \Lambda^k(\F_2^r)$ is a symmetric multilinear map $(\F_2^r)^k \to \F_2$ vanishing whenever any two arguments coincide. For $v \in \F_2^r$, the interior contraction $\iot_v : \Lambda^k(\F_2^r) \to \Lambda^{k-1}(\F_2^r)$ is $(\iot_v \Omega)(w_1, \dots, w_{k-1}) \coloneqq \Omega(v, w_1, \dots, w_{k-1})$ and satisfies $\iot_v \circ \iot_v = 0$ and $\iot_u \circ \iot_v = \iot_v \circ \iot_u$. For a $1$-form $\alpha \in \Lambda^1(\F_2^r)$ and a $2$-form $Q \in \Lambda^2(\F_2^r)$, their wedge product $(\alpha \wedge Q) \in \Lambda^3(\F_2^r)$ is evaluated on distinct basis vectors $(a, b, c)$ by
+\[
+  (\alpha \wedge Q)(a, b, c) = \alpha(a) Q_{bc} + \alpha(b) Q_{ac} + \alpha(c) Q_{ab} \pmod 2.
+\]
+Crucially, in characteristic $2$, the exterior square $Q \wedge Q$ vanishes identically, whereas the \emph{divided square} $Q^{[2]} \in \Lambda^4(\F_2^r)$ (the Pfaffian on each $4$-subset) is nonzero in general: on distinct basis indices $(a, b, c, d)$,
+\begin{equation}
+  \label{eq:divpow2}
+  Q^{[2]}(a, b, c, d) \coloneqq Q_{ab} Q_{cd} + Q_{ac} Q_{bd} + Q_{ad} Q_{bc} \pmod 2.
+\end{equation}
+Similarly, for $P, Q \in \Lambda^2(\F_2^r)$, their exterior product $P \wedge Q \in \Lambda^4(\F_2^r)$ is
+\[
+  (P \wedge Q)(a, b, c, d) = P_{ab} Q_{cd} + P_{ac} Q_{bd} + P_{ad} Q_{bc} + P_{bc} Q_{ad} + P_{bd} Q_{ac} + P_{cd} Q_{ab} \pmod 2.
+\]
+Direct coordinate expansion (formalized for all $r$ in \texttt{ExteriorSyzygy.lean} via the theorems \texttt{divPow2\_iota\_eq\_wedge} and \texttt{wedge22\_iota\_eq}) yields two fundamental derivation identities for every $v \in \F_2^r$:
+\begin{equation}
+  \label{eq:deriv-identities}
+  \iot_v\bigl(Q^{[2]}\bigr) = (\iot_v Q) \wedge Q,
+  \qquad
+  \iot_v(P \wedge Q) = (\iot_v P) \wedge Q + (\iot_v Q) \wedge P.
+\end{equation}
+
+\begin{definition}[Exterior Syzygy Cohomology $\cH(W)$]
+\label{def:cohomology}
+Let $W = \spn(Q_0, \dots, Q_{s-1}) \subseteq \Lambda^2(\F_2^r)$ with basis $Q_0, \dots, Q_{s-1}$. Define the $\F_2$-vector spaces of \emph{exterior syzygy cocycles} $\cZ(W)$ and \emph{symmetric coboundaries} $\cB(W)$ inside $\Lambda^2(\F_2^r)^s$ by
+\begin{align*}
+  \cZ(W) &\coloneqq \Bigl\{(R_0, \dots, R_{s-1}) \in \Lambda^2(\F_2^r)^s : \exists\, F_4 \in \Lambda^4(\F_2^r) \text{ s.t. } \sum_{j=0}^{s-1} (\iot_v R_j) \wedge Q_j = \iot_v F_4 \;\;\forall v \in \F_2^r\Bigr\}, \\
+  \cB(W) &\coloneqq \Bigl\{\Bigl(\sum_{k=0}^{s-1} M_{jk} Q_k\Bigr)_{j=0}^{s-1} : M \in \Sym_s(\F_2)\Bigr\}.
+\end{align*}
+By~\eqref{eq:deriv-identities}, every symmetric matrix $M \in \Sym_s(\F_2)$ gives a cocycle with $F_4 = \sum_{j=0}^{s-1} M_{jj} Q_j^{[2]} + \sum_{0 \le j < k < s} M_{jk}(Q_j \wedge Q_k)$, so $\cB(W) \subseteq \cZ(W)$ and $\dim_{\F_2} \cB(W) = \binom{s+1}{2}$ (by linear independence of $Q_0, \dots, Q_{s-1}$). The \emph{exterior syzygy cohomology} of $W$ is the quotient space
+\[
+  \cH(W) \coloneqq \cZ(W) / \cB(W).
+\]
+\end{definition}
+
+Note that $\cH(W)$ is an intrinsic $\GL(r, \F_2)$-invariant of the subspace $W$: changing the basis of $W$ by $G \in \GL(s, \F_2)$ transforms $Q \mapsto G Q$ and $R \mapsto G^{-T} R$, preserving both $\cZ(W)$ (since $\sum_j (\iot_v R_j) \wedge Q_j$ is invariant) and $\cB(W)$ (since $M \mapsto G^{-T} M G^{-1}$ preserves symmetry).
+
+\subsection{Symplectic Intertwining, \texorpdfstring{$\Z/8\Z$}{Z/8Z} Integration, and Cocycle Reduction}
+
+Let $U = U_{\mu_W} D \in \Ck{3}(r+s)$ with $D = \diag(e^{\frac{i\pi}{4}\phi(u, v)})$, where $\phi : \F_2^r \times \F_2^s \to \Z/8\Z$ ($\phi(0, 0) = 0$) exists by Proposition~\ref{thm:quantization}. Label the $n = r + s$ qubits as control indices $u_0, \dots, u_{r-1}$ and target indices $v_0, \dots, v_{s-1}$. For each generator $X_i$, Lemma~\ref{lem:monomial-split}(b) gives $U X_i U^\dagger = U_{\sigma_i} \Delta_i \in \Ck{2}(n)$ with $\Delta_i = \diag(e^{\frac{i\pi}{4} f_i(y)}) \in \Ck{2}(n)$, where
+\begin{equation}
+  \label{eq:fi-def}
+  f_i(y) \equiv \phi(\mu_W(y) \oplus e_i) - \phi(\mu_W(y)) \pmod 8.
+\end{equation}
+Let $R^{(i)} \coloneqq R(\Delta_i) \in \Sym_n(\F_2)$ be the symmetric binary matrix from Lemma~\ref{lem:diag-clifford}, partitioned into $(r, s)$ blocks as
+\[
+  R^{(v_j)} = \begin{pmatrix} R^{(v_j)}_{uu} & R^{(v_j)}_{uv} \\ (R^{(v_j)}_{uv})^T & R^{(v_j)}_{vv} \end{pmatrix} \qquad (0 \le j < s).
+\]
+
+\begin{theorem}[Target-Block Rigidity, Exterior Syzygy Cocycle, and Lagrangian Lifting]
+\label{thm:cohomology}
+For every $U = U_{\mu_W} D \in \Ck{3}(r+s)$ as above:
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+  \item \emph{(Universal $vv$-block vanishing and $uv$-intertwining.)}
+  For every $j \in \{0, \dots, s-1\}$, $R^{(v_j)}_{vv} = 0$. Moreover, defining linear $1$-forms $\ell_{j, k} \in \Lambda^1(\F_2^r)$ by $\ell_{j, k}(e_b) \coloneqq (R^{(v_j)}_{uv})_{b, k}$, we have the symmetry $\ell_{j, k} = \ell_{k, j}$, the diagonal identity $(R^{(v_j)}_{uu})_{aa} = \ell_{j, j}(e_a)$, and the exterior intertwining system
+  \begin{equation}
+    \label{eq:uv-intertwining}
+    \sum_{k=0}^{s-1} \ell_{j, k} \wedge (\iot_v Q_k) = 0 \qquad (\forall j \in \{0, \dots, s-1\},\;\; \forall v \in \F_2^r).
+  \end{equation}
+
+  \item \emph{(Universal $uv$-block rigidity for $s \le 2$, $(3,3)$, and $(4,3)$.)}
+  Equation~\eqref{eq:uv-intertwining} together with $\ell_{j, k} = \ell_{k, j}$ forces $R^{(v_j)}_{uv} = 0$ (and hence $(R^{(v_j)}_{uu})_{aa} = 0$) whenever $s \le 2$ (for any $r \ge 2$), whenever $(r, s) = (3, 3)$, and for every three-plane at $(r, s) = (4, 3)$.
+
+  \item \emph{(Exterior syzygy cocycle.)}
+  Whenever $R^{(v_j)}_{uv} = 0$ for all $j$, each control block $R_j \coloneqq R^{(v_j)}_{uu}$ belongs to $\Lambda^2(\F_2^r)$, and the tuple $(R_0, \dots, R_{s-1})$ lies in $\cZ(W)$: there exists $F_4 \in \Lambda^4(\F_2^r)$ such that $\sum_{j=0}^{s-1} (\iot_v R_j) \wedge Q_j = \iot_v F_4$ for all $v \in \F_2^r$.
+
+  \item \emph{(Coboundary-to-Lagrangian lifting.)}
+  If $R^{(v_j)}_{uv} = 0$ for all $j$ and $(R_0, \dots, R_{s-1}) \in \cB(W)$, i.e.\ $R_j = \sum_{k=0}^{s-1} M_{jk} Q_k$ for some $M \in \Sym_s(\F_2)$, then
+  \[
+    L_M \coloneqq \spn\Bigl\{Z_{u_a} \;(0 \le a < r),\quad X_{v_j} \prod_{k=0}^{s-1} Z_{v_k}^{M_{jk}} \;(0 \le j < s)\Bigr\}
+  \]
+  is an $n$-dimensional Lagrangian subspace contained in $\ker\Phi_U$; consequently $U \in \SC(r+s)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{Part (a).}
+For a target qubit $v_j$, $\sigma_{v_j}(u, v) = \mu_W(\mu_W(u, v) \oplus e_{v_j}) = (u, v) \oplus e_{v_j}$, so $U_{\sigma_{v_j}} = X_{v_j} \in \Pn$ has $S(U_{\sigma_{v_j}}) = I_{2n}$ and
+\[
+  S(U X_{v_j} U^\dagger) = S(\Delta_{v_j}) = \begin{pmatrix} I_n & 0 \\ R^{(v_j)} & I_n \end{pmatrix}.
+\]
+For a control qubit $u_a$, writing $w = v \oplus q(u)$, we have
+\[
+  \sigma_{u_a}(u, v) = \mu_W(u \oplus e_a, w) = \bigl(u \oplus e_a,\; v \oplus q(u) \oplus q(u \oplus e_a)\bigr) = \bigl(u \oplus e_a,\; v \oplus L_a u\bigr),
+\]
+where $(L_a)_{k, b} \coloneqq (Q_k)_{ab}$. Thus $U_{\sigma_{u_a}}$ has linear part $A_a = \bigl(\begin{smallmatrix} I_r & 0 \\ L_a & I_s \end{smallmatrix}\bigr)$ with $A_a^{-T} = A_a^T = \bigl(\begin{smallmatrix} I_r & L_a^T \\ 0 & I_s \end{smallmatrix}\bigr)$, giving
+\[
+  S(U X_{u_a} U^\dagger) = S(U_{\sigma_{u_a}}) S(\Delta_{u_a}) = \begin{pmatrix} A_a & 0 \\ A_a^T R^{(u_a)} & A_a^T \end{pmatrix}.
+\]
+Since $[X_{u_a}, X_{v_j}] = 0$ and $\Phi_U$ is a homomorphism, $S(U X_{u_a} U^\dagger)$ and $S(U X_{v_j} U^\dagger)$ commute in $\Sp(2n, \F_2)$. Equating their $(2, 1)$-blocks cancels $A_a^T R^{(u_a)}$ and yields $A_a^T R^{(v_j)} = R^{(v_j)} A_a$. Expanding this in $(r, s)$-block form gives two equations for every $a \in \{0, \dots, r-1\}$:
+\begin{equation}
+  \label{eq:block-intertwine}
+  L_a^T R^{(v_j)}_{vv} = 0, \qquad\qquad R^{(v_j)}_{uv} L_a = L_a^T (R^{(v_j)}_{uv})^T.
+\end{equation}
+Entry $(b, l)$ of the first equation reads $\sum_{k=0}^{s-1} (Q_k)_{ab} (R^{(v_j)}_{vv})_{kl} = 0$ for all $a, b$, i.e.\ $\sum_k (R^{(v_j)}_{vv})_{kl} Q_k = 0$ in $\Lambda^2(\F_2^r)$. Linear independence of $Q_0, \dots, Q_{s-1}$ forces $R^{(v_j)}_{vv} = 0$. The second equation states that $R^{(v_j)}_{uv} L_a$ is symmetric, meaning $\sum_k \ell_{j, k}(e_b) (Q_k)_{ac} + \sum_k \ell_{j, k}(e_c) (Q_k)_{ab} = 0$ for all $b, c$, which is precisely~\eqref{eq:uv-intertwining} for $v = e_a$ (and hence for all $v \in \F_2^r$ by linearity).
+
+Next, expand $f_{v_j}(u, v) \pmod 8$ via Lemma~\ref{lem:diag-clifford} using $R^{(v_j)}_{vv} = 0$:
+\begin{equation}
+  \label{eq:fvj-expand}
+  f_{v_j}(u, v) \equiv c_j + 2 \sum_{a=0}^{r-1} \lambda^{(j)}_a u_a + 4 \sum_{k=0}^{s-1} \gamma_{jk} v_k + 4 \sum_{a < b} (R^{(v_j)}_{uu})_{ab} u_a u_b + 4 \sum_{a, k} \ell_{j, k}(e_a) u_a v_k \pmod 8,
+\end{equation}
+where $\lambda^{(j)}_a \in \Z/4\Z$ satisfies $\lambda^{(j)}_a \equiv (R^{(v_j)}_{uu})_{aa} \pmod 2$, and the linear $v_k$-coefficients are even multiples of $2$ (hence $4\gamma_{jk}$ with $\gamma_{jk} \in \F_2$) because $(R^{(v_j)}_{vv})_{kk} = 0$. Setting $w = v \oplus q(u)$ (so $v_k = w_k + q_k(u) - 2 w_k q_k(u)$ in $\Z/8\Z$, hence $4 v_k \equiv 4 w_k + 4 q_k(u) \pmod 8$), equation~\eqref{eq:fi-def} becomes
+\begin{equation}
+  \label{eq:delta-wj}
+  \Delta_{w_j}\phi(u, w) \coloneqq \phi(u, w \oplus e_j) - \phi(u, w) \equiv g_j(u) + 4 \sum_{k=0}^{s-1} \gamma_{jk} w_k + 4 \sum_{a, k} \ell_{j, k}(e_a) u_a w_k \pmod 8,
+\end{equation}
+with
+\[
+  g_j(u) \coloneqq c_j + 2\sum_{a=0}^{r-1} \lambda^{(j)}_a u_a + 4\sum_{a < b} (R^{(v_j)}_{uu})_{ab} u_a u_b + 4\sum_{k=0}^{s-1} \gamma_{jk} q_k(u) + 4\sum_{a,k} \ell_{j,k}(e_a) u_a q_k(u) \pmod 8.
+\]
+Comparing mixed differences $\Delta_{w_k} \Delta_{w_j}\phi = \Delta_{w_j} \Delta_{w_k}\phi \pmod 8$ gives $4\gamma_{jk} + 4\sum_a \ell_{j,k}(e_a) u_a \equiv 4\gamma_{kj} + 4\sum_a \ell_{k,j}(e_a) u_a \pmod 8$, whence $\gamma_{jk} = \gamma_{kj}$ and $\ell_{j, k} = \ell_{k, j}$. Finally, since flipping $w_j$ twice returns to $w$, we have $\Delta_{w_j}\phi(u, w|_{w_j=1}) + \Delta_{w_j}\phi(u, w|_{w_j=0}) \equiv 0 \pmod 8$. Substituting~\eqref{eq:delta-wj} yields
+\[
+  2 g_j(u) + 4 \gamma_{jj} + 4 \sum_{a=0}^{r-1} \ell_{j, j}(e_a) u_a \equiv 2 c_j + 4\gamma_{jj} + 4 \sum_{a=0}^{r-1} \bigl(\lambda^{(j)}_a + \ell_{j, j}(e_a)\bigr) u_a \equiv 0 \pmod 8.
+\]
+Reading off the constant and $u_a$-coefficients gives the exact diagonal consistency relation
+\begin{equation}
+  \label{eq:diag-consistency}
+  2 c_j + 4\gamma_{jj} \equiv 0 \pmod 8 \quad (\text{hence } c_j \in 2\Z/8\Z)
+  \qquad \text{and} \qquad
+  (R^{(v_j)}_{uu})_{aa} \equiv \lambda^{(j)}_a \equiv \ell_{j, j}(e_a) \pmod 2.
+\end{equation}
+
+\medskip
+\noindent\textbf{Part (b).}
+We first prove $uv$-block rigidity universally for $s = 1$ and $s = 2$ (for \emph{every} $r \ge 2$, without even invoking $\ell_{j,k} = \ell_{k,j}$).
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \emph{Case $s = 1$:} Let $\ell \in \Lambda^1(\F_2^r)$ satisfy $\ell \wedge (\iot_v Q_0) = 0$ for all $v \in \F_2^r$, with $Q_0 \neq 0$. Choose $a, b$ such that $(Q_0)_{ab} = 1$. Since $(\iot_{e_a} Q_0)(b) = 1$, Lemma~\ref{lem:cartan}(a) (Cartan's lemma for $s = 1$) gives $\ell(x) = \ell(b) (Q_0)_{ax}$ for all $x$; setting $x = a$ gives $\ell(a) = \ell(b) (Q_0)_{aa} = 0$. Applying Cartan's lemma again at $v = e_b$ (where $(\iot_{e_b} Q_0)(a) = 1$) gives $\ell(x) = \ell(a) (Q_0)_{bx} = 0$ for all $x$.
+  \item \emph{Case $s = 2$:} Fix $j \in \{0, 1\}$ and write $\ell_0 = \ell_{j,0}$, $\ell_1 = \ell_{j,1}$, satisfying $\ell_0 \wedge (\iot_v Q_0) + \ell_1 \wedge (\iot_v Q_1) = 0$ for all $v \in \F_2^r$. If $\ell_0, \ell_1$ are linearly dependent, then either one vanishes (reducing to $s = 1$) or $\ell_0 = \ell_1 = \ell$, giving $\ell \wedge \iot_v(Q_0 + Q_1) = 0$ for all $v$; since $Q_0 + Q_1 \neq 0$, the $s = 1$ case forces $\ell = 0$. If instead $\ell_0, \ell_1$ are linearly independent, then for every $v \in \F_2^r$, Cartan's lemma for $s = 2$ (Lemma~\ref{lem:cartan}(b)) applied with basis $(\ell_0, \ell_1)$ implies $\iot_v Q_0, \iot_v Q_1 \in \spn(\ell_0, \ell_1)$. By Lemma~\ref{lem:rank2-alt} below, an alternating $2$-form whose contractions all lie in $\spn(\ell_0, \ell_1)$ must be a scalar multiple of $\ell_0 \wedge \ell_1$. Thus $Q_0, Q_1 \in \spn(\ell_0 \wedge \ell_1)$, contradicting the linear independence of $Q_0, Q_1$.
+  \item \emph{Case $(r, s) = (3, 3)$:} On the basis $Q_0 = e_0^* \wedge e_1^*$, $Q_1 = e_0^* \wedge e_2^*$, $Q_2 = e_1^* \wedge e_2^*$ of $\Lambda^2(\F_2^3)$, for each fixed $j \in \{0, 1, 2\}$ direct evaluation of~\eqref{eq:uv-intertwining} at $v = e_0, e_1, e_2$ forces $(\ell_{j,0}, \ell_{j,1}, \ell_{j,2}) = c_j (e_2^*, e_1^*, e_0^*)$ for some $c_j \in \F_2$. Imposing symmetry $\ell_{j, k} = \ell_{k, j}$ yields $c_0 e_1^* = \ell_{0,1} = \ell_{1,0} = c_1 e_2^*$ and $c_0 e_0^* = \ell_{0,2} = \ell_{2,0} = c_2 e_2^*$; since $e_0^*, e_1^*, e_2^*$ are linearly independent, $c_0 = c_1 = c_2 = 0$.
+  \item \emph{Case $(r, s) = (4, 3)$:} System~\eqref{eq:uv-intertwining} together with symmetry $\ell_{j, k} = \ell_{k, j}$ is equivariant under $\GL(4,2) \times \GL(3,2)$: under a control change $Q_k \mapsto G^T Q_k G$ ($G \in \GL(4,2)$) and basis change $Q_k \mapsto \sum_m B_{km} Q_m$ ($B \in \GL(3,2)$), transforming $\ell_{j,k} \mapsto \sum_{p,q} (B^{-T})_{jp}(B^{-T})_{kq} G^T \ell_{p,q}$ preserves both symmetry and~\eqref{eq:uv-intertwining}. Hence it suffices to check the $24$-variable linear system on one basis per $\GL(4,2)$ orbit representative of $3$-planes in $\Lambda^2(\F_2^4)$ (Table~\ref{tab:klein}); all six have nullity $0$, verified in \texttt{Staircase6.lean} via \texttt{uv\_block\_rigidity\_sym\_all\_43\_orbits}.
+\end{itemize}
+
+\medskip
+\noindent\textbf{Part (c).}
+Assume $R^{(v_j)}_{uv} = 0$ for all $j$. By~\eqref{eq:diag-consistency}, $(R^{(v_j)}_{uu})_{aa} = \ell_{j, j}(e_a) = 0$, so $R_j \coloneqq R^{(v_j)}_{uu} \in \Lambda^2(\F_2^r)$ is alternating and $2\lambda^{(j)}_a \equiv 4\beta^{(j)}_a \pmod 8$ for some $\beta^{(j)}_a \in \F_2$. Notice that in $\Z/8\Z$, the difference $\Delta_{w_j}(w_j g_j(u)) = (1 - 2 w_j) g_j(u) \equiv g_j(u) - 2 c_j w_j \equiv g_j(u) + 4 \gamma_{jj} w_j \pmod 8$ holds precisely because $2 c_j + 4\gamma_{jj} \equiv 0 \pmod 8$ from~\eqref{eq:diag-consistency} and $2 \cdot 4 \equiv 0 \pmod 8$. Hence integrating~\eqref{eq:delta-wj} over $w \in \F_2^s$ yields the exact global representation
+\begin{align*}
+  \phi(u, w) \equiv \phi_0(u) &+ \sum_{j=0}^{s-1} w_j \Bigl(c_j + 4\sum_{a=0}^{r-1} \beta^{(j)}_a u_a + 4\sum_{a < b} (R_j)_{ab} u_a u_b + 4\sum_{k=0}^{s-1} \gamma_{jk} q_k(u)\Bigr) \\
+  &+ 4\sum_{0 \le j < k < s} \gamma_{jk} w_j w_k \pmod 8.
+\end{align*}
+For each control bit $a \in \{0, \dots, r-1\}$, we compute $f_{u_a}(u, 0) = \phi(u \oplus e_a, w) - \phi(u, w) \pmod 8$ with $w = q(u)$ held fixed across the difference:
+\begin{equation}
+  \label{eq:fua0}
+  f_{u_a}(u, 0) \equiv \Delta_{u_a}\phi_0(u) + 4\sum_{j=0}^{s-1} q_j(u)\Bigl(\beta^{(j)}_a + (\iot_{e_a} R_j)(u) + \sum_{k=0}^{s-1} \gamma_{jk} (\iot_{e_a} Q_k)(u)\Bigr) \pmod 8.
+\end{equation}
+Write $\phi_0(u) \equiv \sum_{S \subseteq [r]} c_S \prod_{b \in S} u_b \pmod 8$ in the unique multilinear basis over $\Z/8\Z$. Then
+\[
+  \Delta_{u_a}\phi_0(u) \equiv \sum_{S \ni a} c_S (1 - 2 u_a) \prod_{b \in S \setminus \{a\}} u_b \pmod 8.
+\]
+Since the restriction $u \mapsto f_{u_a}(u, 0)$ to the post-shear slice $v = 0$ (equivalently, $w = q(u)$ in pre-shear coordinates) is the restriction of a diagonal Clifford phase (Lemma~\ref{lem:diag-clifford}), all its terms of degree $\ge 2$ vanish modulo $4$ and all its terms of degree $\ge 3$ vanish modulo $8$. Reducing~\eqref{eq:fua0} modulo $4$ drops the second sum completely, forcing $c_S \equiv 0 \pmod 4$ for every $|S| \ge 3$. Consequently, for $|S| = 3$ we have $-2 c_S \equiv 0 \pmod 8$, while for $|S| = 4$ writing $c_S = 4 \widetilde{F}_S$ ($\widetilde{F}_S \in \F_2$) gives $c_S(1 - 2 u_a) \equiv 4 \widetilde{F}_S \pmod 8$. Hence the degree-$3$ part of $\Delta_{u_a}\phi_0(u)$ modulo $8$ is purely $4(\iot_{e_a}\widetilde{F}_4)(u)$ for the alternating $4$-form $\widetilde{F}_4 \in \Lambda^4(\F_2^r)$ with entries $\widetilde{F}_{\{a,b,c,d\}}$, and every $4 \cdot (\text{Boolean polynomial}) \pmod 8$ in~\eqref{eq:fua0} depends solely on its $\F_2$ reduction.
+
+Now extract the degree-$3$ multilinear part of~\eqref{eq:fua0} modulo $8$ (equating coefficients of $4 u_b u_c u_d$ for every triple $b < c < d$):
+\begin{align*}
+  (\iot_{e_a}\widetilde{F}_4)(b, c, d) &+ \sum_{j=0}^{s-1} \bigl((\iot_{e_a} R_j) \wedge Q_j\bigr)(b, c, d)
+  + \sum_{j=0}^{s-1} \gamma_{jj} \bigl((\iot_{e_a} Q_j) \wedge Q_j\bigr)(b, c, d) \\
+  &+ \sum_{0 \le j < k < s} \gamma_{jk} \bigl((\iot_{e_a} Q_k) \wedge Q_j + (\iot_{e_a} Q_j) \wedge Q_k\bigr)(b, c, d) = 0.
+\end{align*}
+Using the derivation identities~\eqref{eq:deriv-identities} and setting
+\[
+  F_4 \coloneqq \widetilde{F}_4 + \sum_{j=0}^{s-1} \gamma_{jj} Q_j^{[2]} + \sum_{0 \le j < k < s} \gamma_{jk} (Q_j \wedge Q_k) \in \Lambda^4(\F_2^r),
+\]
+we obtain $\sum_{j=0}^{s-1} (\iot_{e_a} R_j) \wedge Q_j = \iot_{e_a} F_4$ for all $a \in \{0, \dots, r-1\}$, and hence for all $v \in \F_2^r$ by $\F_2$-linearity. Thus $(R_0, \dots, R_{s-1}) \in \cZ(W)$.
+
+\medskip
+\noindent\textbf{Part (d).}
+For each control bit $a$, $U Z_{u_a} U^\dagger = Z_{u_a} \in \Pn$, so $Z_{u_a} \in \ker\Phi_U$. For each target bit $k$,
+\[
+  U Z_{v_k} U^\dagger |u, v\rangle = U_{\mu_W} Z_{v_k} U_{\mu_W}^\dagger |u, v\rangle = (-1)^{v_k \oplus q_k(u)} |u, v\rangle,
+\]
+so $U Z_{v_k} U^\dagger = Z_{v_k}\,\diag\bigl((-1)^{q_k(u)}\bigr)$ has symplectic matrix $S(U Z_{v_k} U^\dagger) = \bigl(\begin{smallmatrix} I_n & 0 \\ \widetilde{Q}_k & I_n \end{smallmatrix}\bigr)$ with $\widetilde{Q}_k = \bigl(\begin{smallmatrix} Q_k & 0 \\ 0 & 0 \end{smallmatrix}\bigr)$. Meanwhile, since $R^{(v_j)}_{uv} = 0$ and $R^{(v_j)}_{vv} = 0$, $S(U X_{v_j} U^\dagger) = \bigl(\begin{smallmatrix} I_n & 0 \\ \widetilde{R}_j & I_n \end{smallmatrix}\bigr)$ with $\widetilde{R}_j = \bigl(\begin{smallmatrix} R_j & 0 \\ 0 & 0 \end{smallmatrix}\bigr)$. Since lower-triangular unipotent matrices multiply by adding their lower-left blocks, whenever $R_j = \sum_k M_{jk} Q_k$ we obtain
+\[
+  \Phi_U\!\Bigl(X_{v_j} \prod_{k=0}^{s-1} Z_{v_k}^{M_{jk}}\Bigr)
+  = \begin{pmatrix} I_n & 0 \\ \widetilde{R}_j + \sum_{k=0}^{s-1} M_{jk} \widetilde{Q}_k & I_n \end{pmatrix} = I_{2n}.
+\]
+Thus $L_M \subseteq \ker\Phi_U$. The $r + s = n$ generators of $L_M$ are manifestly linearly independent over $\F_2$; $Z_{u_a}$ commutes with all other generators because they act on disjoint registers; and for any $j, l \in \{0, \dots, s-1\}$, the symplectic inner product of the $j$-th and $l$-th target generators is $M_{jl} + M_{lj} = 0 \pmod 2$ precisely because $M = M^T$. Hence $L_M$ is an $n$-dimensional Lagrangian subspace in $\ker\Phi_U$, so $U \in \SC(r+s)$ by Lemma~\ref{lem:lagrangian-sc}.
+\end{proof}
+
+\section{Universal Vanishing of \texorpdfstring{$\cH(W)$}{H(W)} and Proof of Theorem~\ref{thm:main}}
+\label{sec:vanishing}
+
+We now prove that the exterior syzygy cohomology $\cH(W)$ vanishes identically in three universal regimes covering every $(r, s)$ with $r + s \le 6$ as well as arbitrary $r \ge 2$ with $s \le 2$. Parts~(a) and~(b) (and all supporting lemmas) are coordinate-free over $\F_2$ and formalized for arbitrary $r \in \mathbb{N}$ in \texttt{ExteriorSyzygy.lean}, while the fixed-dimension case $(r, s) = (3, 3)$ in Part~(c) is a direct $3$-equation verification formalized as \texttt{vanishing\_H\_r3\_s3}.
+
+\subsection{Cartan's Lemma, Rank-\texorpdfstring{$2$}{2} Forms, and Constructive Base-Point Lemma over \texorpdfstring{$\F_2$}{F2}}
+
+\begin{lemma}[Cartan's Lemma over $\F_2$ for $s = 1, 2$]
+\label{lem:cartan}
+Let $r \ge 1$.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+  \item If $\alpha, \beta \in \Lambda^1(\F_2^r)$ satisfy $\beta \wedge \alpha = 0$ and $\alpha(p) = 1$ for some $p \in [r]$, then $\beta = \beta(p)\,\alpha$.
+  \item If $\alpha_0, \alpha_1, \beta_0, \beta_1 \in \Lambda^1(\F_2^r)$ satisfy $\beta_0 \wedge \alpha_0 + \beta_1 \wedge \alpha_1 = 0$ and $(\alpha_0 \wedge \alpha_1)(p, q) = 1$ for some $p, q \in [r]$, then there exists a symmetric matrix $\bigl(\begin{smallmatrix} m_{00} & m_{01} \\ m_{01} & m_{11} \end{smallmatrix}\bigr) \in \Sym_2(\F_2)$ such that $\beta_0 = m_{00}\alpha_0 + m_{01}\alpha_1$ and $\beta_1 = m_{01}\alpha_0 + m_{11}\alpha_1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Evaluating $0 = (\beta \wedge \alpha)(p, b) = \beta(p)\alpha(b) + \beta(b)\alpha(p) = \beta(p)\alpha(b) + \beta(b)$ gives $\beta(b) = \beta(p)\alpha(b)$.
+
+(b) The $2 \times 2$ matrix $A = \bigl(\begin{smallmatrix} \alpha_0(p) & \alpha_0(q) \\ \alpha_1(p) & \alpha_1(q) \end{smallmatrix}\bigr)$ has $\det A = (\alpha_0 \wedge \alpha_1)(p, q) = 1$ over $\F_2$, so $A^{-1} = \bigl(\begin{smallmatrix} \alpha_1(q) & \alpha_0(q) \\ \alpha_1(p) & \alpha_0(p) \end{smallmatrix}\bigr)$. For each $b \in [r]$, evaluating the $2$-form identity $\beta_0 \wedge \alpha_0 + \beta_1 \wedge \alpha_1 = 0$ on the three pairs $(p, b)$, $(q, b)$, and $(p, q)$ gives:
+\begin{align*}
+  \alpha_0(p)\beta_0(b) + \alpha_1(p)\beta_1(b) &= \beta_0(p)\alpha_0(b) + \beta_1(p)\alpha_1(b), \\
+  \alpha_0(q)\beta_0(b) + \alpha_1(q)\beta_1(b) &= \beta_0(q)\alpha_0(b) + \beta_1(q)\alpha_1(b), \\
+  \beta_0(p)\alpha_0(q) + \beta_0(q)\alpha_0(p) &= \beta_1(p)\alpha_1(q) + \beta_1(q)\alpha_1(p).
+\end{align*}
+The first two equations form the linear system $A^T \binom{\beta_0(b)}{\beta_1(b)} = \bigl(\begin{smallmatrix} \beta_0(p) & \beta_1(p) \\ \beta_0(q) & \beta_1(q) \end{smallmatrix}\bigr) \binom{\alpha_0(b)}{\alpha_1(b)}$. Multiplying on the left by $(A^T)^{-1} = \bigl(\begin{smallmatrix} \alpha_1(q) & \alpha_1(p) \\ \alpha_0(q) & \alpha_0(p) \end{smallmatrix}\bigr)$ yields $\beta_0(b) = m_{00}\alpha_0(b) + m_{01}\alpha_1(b)$ and $\beta_1(b) = m_{10}\alpha_0(b) + m_{11}\alpha_1(b)$, where
+\begin{align*}
+  m_{00} &\coloneqq \beta_0(p)\alpha_1(q) + \beta_0(q)\alpha_1(p), \qquad
+  m_{01} \coloneqq \beta_1(p)\alpha_1(q) + \beta_1(q)\alpha_1(p), \\
+  m_{10} &\coloneqq \beta_0(p)\alpha_0(q) + \beta_0(q)\alpha_0(p), \qquad
+  m_{11} \coloneqq \beta_1(p)\alpha_0(q) + \beta_1(q)\alpha_0(p).
+\end{align*}
+The third equation states directly that $m_{10} = m_{01}$, proving $M \in \Sym_2(\F_2)$.
+\end{proof}
+
+\begin{lemma}[Rank-$2$ Alternating $2$-Form Lemma]
+\label{lem:rank2-alt}
+Let $T \in \Lambda^2(\F_2^r)$ and let $\alpha_0, \alpha_1 \in \Lambda^1(\F_2^r)$ be linearly independent with $(\alpha_0 \wedge \alpha_1)(p, q) = 1$. If $\iot_{e_a} T \in \spn(\alpha_0, \alpha_1)$ for every $a \in [r]$, then $T = T_{pq}\,(\alpha_0 \wedge \alpha_1)$.
+\end{lemma}
+
+\begin{proof}
+For each $a \in [r]$, write $\iot_{e_a} T = c_0(a)\alpha_0 + c_1(a)\alpha_1$, i.e.\ $T_{ab} = c_0(a)\alpha_0(b) + c_1(a)\alpha_1(b)$ for all $b \in [r]$. Evaluating $T_{pp} = 0$, $T_{pq} = T_{qp}$, and $T_{qq} = 0$ gives the $2 \times 2$ systems
+\[
+  \begin{pmatrix} \alpha_0(p) & \alpha_1(p) \\ \alpha_0(q) & \alpha_1(q) \end{pmatrix}
+  \begin{pmatrix} c_0(p) & c_0(q) \\ c_1(p) & c_1(q) \end{pmatrix}
+  = \begin{pmatrix} 0 & T_{pq} \\ T_{pq} & 0 \end{pmatrix}.
+\]
+Multiplying on the left by $(A^T)^{-1} = \bigl(\begin{smallmatrix} \alpha_1(q) & \alpha_1(p) \\ \alpha_0(q) & \alpha_0(p) \end{smallmatrix}\bigr)$ yields $(c_0(p), c_1(p)) = T_{pq}\,(\alpha_1(p), \alpha_0(p))$ and $(c_0(q), c_1(q)) = T_{pq}\,(\alpha_1(q), \alpha_0(q))$. Then for arbitrary $a \in [r]$, symmetry $T_{ap} = T_{pa}$ and $T_{aq} = T_{qa}$ gives
+\[
+  A^T \begin{pmatrix} c_0(a) \\ c_1(a) \end{pmatrix} = T_{pq}\, A^T \begin{pmatrix} \alpha_1(a) \\ \alpha_0(a) \end{pmatrix}.
+\]
+Because $A^T$ is invertible, $(c_0(a), c_1(a)) = T_{pq}\,(\alpha_1(a), \alpha_0(a))$, and therefore $T_{ab} = T_{pq}\,(\alpha_0(a)\alpha_1(b) + \alpha_0(b)\alpha_1(a))$.
+\end{proof}
+
+\begin{lemma}[Constructive Weight-$\le 2$ Base-Point Lemma for $s = 2$]
+\label{lem:basepoint}
+Let $Q_0, Q_1 \in \Lambda^2(\F_2^r)$ be linearly independent over $\F_2$. Then there exists $v_0 \in \F_2^r$ of Hamming weight $1$ or $2$ such that the two $1$-forms $\iot_{v_0} Q_0$ and $\iot_{v_0} Q_1$ are linearly independent.
+\end{lemma}
+
+\begin{proof}
+Suppose for contradiction that $(\iot_v Q_0) \wedge (\iot_v Q_1) = 0$ for every $v \in \F_2^r$ of weight $1$ or $2$. Since $Q_0 \neq 0$, pick $a, b \in [r]$ with $(Q_0)_{ab} = 1$. Let $\alpha \coloneqq \iot_{e_a} Q_0$ and $\beta \coloneqq \iot_{e_b} Q_0$; then $\alpha(a) = 0, \alpha(b) = 1$ and $\beta(a) = 1, \beta(b) = 0$, so $\alpha, \beta$ are linearly independent.
+Applying the weight-$1$ hypothesis at $v = e_a$ and $v = e_b$ gives $\iot_{e_a} Q_1 = c_a \alpha$ and $\iot_{e_b} Q_1 = c_b \beta$ for some $c_a, c_b \in \F_2$. Symmetry $(Q_1)_{ab} = (Q_1)_{ba}$ gives $c_a = c_a \alpha(b) = (Q_1)_{ab} = (Q_1)_{ba} = c_b \beta(a) = c_b$; write $c \coloneqq c_a = c_b \in \F_2$, and replace $Q_1$ by $\widetilde{Q}_1 \coloneqq Q_1 + c Q_0 \neq 0$ (which preserves $(\iot_v Q_0) \wedge (\iot_v \widetilde{Q}_1) = 0$ for all $v$ and satisfies $\iot_{e_a} \widetilde{Q}_1 = 0$, $\iot_{e_b} \widetilde{Q}_1 = 0$).
+
+Now let $x \in [r]$ be arbitrary and apply the weight-$2$ hypothesis at $v = e_a + e_x$ and $v = e_b + e_x$. Since $\iot_{e_a}\widetilde{Q}_1 = \iot_{e_b}\widetilde{Q}_1 = 0$, we get
+\[
+  (\alpha + \iot_{e_x} Q_0) \wedge (\iot_{e_x} \widetilde{Q}_1) = 0, \qquad
+  (\beta + \iot_{e_x} Q_0) \wedge (\iot_{e_x} \widetilde{Q}_1) = 0, \qquad
+  (\iot_{e_x} Q_0) \wedge (\iot_{e_x} \widetilde{Q}_1) = 0.
+\]
+Adding the third equation to the first two yields $\alpha \wedge (\iot_{e_x} \widetilde{Q}_1) = 0$ and $\beta \wedge (\iot_{e_x} \widetilde{Q}_1) = 0$. Since $\alpha$ and $\beta$ are linearly independent, $\iot_{e_x} \widetilde{Q}_1 = 0$ for every $x \in [r]$, so $\widetilde{Q}_1 = 0$, contradicting linear independence of $Q_0, Q_1$.
+\end{proof}
+
+\subsection{Universal Vanishing of \texorpdfstring{$\cH(W)$}{H(W)}}
+
+\begin{theorem}[Universal Cohomology Vanishing]
+\label{thm:vanishing}
+Let $W = \spn(Q_0, \dots, Q_{s-1}) \subseteq \Lambda^2(\F_2^r)$ be an $s$-dimensional subspace. Then $\cH(W) = 0$ in each of the following three regimes:
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+  \item $s = 1$ and arbitrary $r \ge 2$;
+  \item $s = 2$ and arbitrary $r \ge 2$;
+  \item $r \le 3$ and arbitrary $s \le \binom{r}{2}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We note the general contraction identity for any $w \in \F_2^r$, $\alpha \in \Lambda^1(\F_2^r)$, and $Q \in \Lambda^2(\F_2^r)$:
+\begin{equation}
+  \label{eq:iota-wedge12}
+  \iot_w(\alpha \wedge Q) = \alpha(w)\,Q + \alpha \wedge (\iot_w Q).
+\end{equation}
+In particular, since $(\iot_v R)(v) = R(v, v) = 0$ for any alternating $R \in \Lambda^2(\F_2^r)$ and $\iot_v \circ \iot_v = 0$, applying $\iot_v$ to any cocycle $\sum_{j=0}^{s-1} (\iot_v R_j) \wedge Q_j = \iot_v F_4$ yields the \emph{Cartan shadow}
+\begin{equation}
+  \label{eq:cartan-shadow}
+  \sum_{j=0}^{s-1} (\iot_v R_j) \wedge (\iot_v Q_j) = 0 \qquad (\forall v \in \F_2^r).
+\end{equation}
+
+\medskip
+\noindent\textbf{(a) Case $s = 1$ (all $r \ge 2$).}
+Let $Q_0 \neq 0$ and $(R_0) \in \cZ(\spn(Q_0))$. Pick $a_0, b_0$ with $(Q_0)_{a_0 b_0} = 1$, and set $R' \coloneqq R_0 + (R_0)_{a_0 b_0} Q_0$, so $R'_{a_0 b_0} = 0$ and $(\iot_v R') \wedge (\iot_v Q_0) = 0$ for all $v \in \F_2^r$ by~\eqref{eq:cartan-shadow}. At $v = e_{a_0}$, Lemma~\ref{lem:cartan}(a) gives $R'_{a_0 x} = R'_{a_0 b_0} (Q_0)_{a_0 x} = 0$ for all $x$; similarly at $v = e_{b_0}$, $R'_{b_0 x} = 0$ for all $x$. Now fix arbitrary $x, y \in [r]$ and evaluate $(\iot_v R') \wedge (\iot_v Q_0) = 0$ at four vectors:
+\begin{align*}
+  v = e_x \text{ on } (a_0, y):\;& R'_{xy} (Q_0)_{x a_0} = 0, &
+  v = e_x \text{ on } (b_0, y):\;& R'_{xy} (Q_0)_{x b_0} = 0, \\
+  v = e_{a_0} + e_x \text{ on } (b_0, y):\;& R'_{xy} \bigl(1 + (Q_0)_{x b_0}\bigr) = 0, &
+  v = e_{b_0} + e_x \text{ on } (a_0, y):\;& R'_{xy} \bigl(1 + (Q_0)_{x a_0}\bigr) = 0.
+\end{align*}
+Adding the first and fourth equations yields $R'_{xy} = 0$ for all $x, y$, so $R_0 = (R_0)_{a_0 b_0} Q_0 \in \cB(\spn(Q_0))$.
+
+\medskip
+\noindent\textbf{(b) Case $s = 2$ (all $r \ge 2$).}
+Let $(R_0, R_1) \in \cZ(W)$ with $W = \spn(Q_0, Q_1)$ and $(\iot_v R_0) \wedge Q_0 + (\iot_v R_1) \wedge Q_1 = \iot_v F_4$ ($\forall v$). By Lemma~\ref{lem:basepoint}, pick $v_0 \in \F_2^r$ such that $\alpha_0 \coloneqq \iot_{v_0} Q_0$ and $\alpha_1 \coloneqq \iot_{v_0} Q_1$ are linearly independent, with $(\alpha_0 \wedge \alpha_1)(p, q) = 1$.
+
+\emph{Step 1 (Subtract coboundary at $v_0$).} Applying Cartan's lemma (Lemma~\ref{lem:cartan}(b)) to~\eqref{eq:cartan-shadow} at $v = v_0$ gives a symmetric matrix $M = \bigl(\begin{smallmatrix} m_{00} & m_{01} \\ m_{01} & m_{11} \end{smallmatrix}\bigr) \in \Sym_2(\F_2)$ such that $\iot_{v_0} R_0 = m_{00}\alpha_0 + m_{01}\alpha_1$ and $\iot_{v_0} R_1 = m_{01}\alpha_0 + m_{11}\alpha_1$. Define the adjusted cocycle
+\begin{align*}
+  R'_0 &\coloneqq R_0 + m_{00} Q_0 + m_{01} Q_1, \qquad
+  R'_1 \coloneqq R_1 + m_{01} Q_0 + m_{11} Q_1, \\
+  F'_4 &\coloneqq F_4 + m_{00} Q_0^{[2]} + m_{01} (Q_0 \wedge Q_1) + m_{11} Q_1^{[2]}.
+\end{align*}
+By~\eqref{eq:deriv-identities}, $(R'_0, R'_1)$ satisfies $(\iot_v R'_0) \wedge Q_0 + (\iot_v R'_1) \wedge Q_1 = \iot_v F'_4$ for all $v \in \F_2^r$, and by construction $\iot_{v_0} R'_0 = 0$ and $\iot_{v_0} R'_1 = 0$. Setting $v = v_0$ therefore gives $\iot_{v_0} F'_4 = 0$.
+
+\emph{Step 2 (Cross-contraction with $\iot_{v_0}$).} Let $w \in \F_2^r$ be arbitrary and apply $\iot_{v_0}$ to $(\iot_w R'_0) \wedge Q_0 + (\iot_w R'_1) \wedge Q_1 = \iot_w F'_4$. On the right-hand side, $\iot_{v_0} \iot_w F'_4 = \iot_w \iot_{v_0} F'_4 = 0$. On the left-hand side, $(\iot_w R'_j)(v_0) = R'_j(w, v_0) = (\iot_{v_0} R'_j)(w) = 0$ for $j = 0, 1$, so~\eqref{eq:iota-wedge12} reduces the equation cleanly to
+\[
+  (\iot_w R'_0) \wedge \alpha_0 + (\iot_w R'_1) \wedge \alpha_1 = 0 \qquad (\forall w \in \F_2^r).
+\]
+Applying Cartan's lemma (Lemma~\ref{lem:cartan}(b)) at $w = e_a$ shows $\iot_{e_a} R'_0, \iot_{e_a} R'_1 \in \spn(\alpha_0, \alpha_1)$ for every $a \in [r]$. By Lemma~\ref{lem:rank2-alt}, there exist scalars $c_0, c_1 \in \F_2$ such that
+\[
+  R'_0 = c_0\,(\alpha_0 \wedge \alpha_1), \qquad R'_1 = c_1\,(\alpha_0 \wedge \alpha_1).
+\]
+
+\emph{Step 3 (Elimination of $(c_0, c_1)$ via Part~(a)).} Observe that $\alpha_j(v_0) = Q_j(v_0, v_0) = 0$ for $j = 0, 1$, so $\iot_{v_0}(\alpha_0 \wedge \alpha_1) = 0$. Suppose $(c_0, c_1) \neq (0, 0)$ and set $Q^\star \coloneqq c_0 Q_0 + c_1 Q_1 \neq 0$ (by linear independence of $Q_0, Q_1$). Then the adjusted cocycle equation reads
+\[
+  \bigl(\iot_v(\alpha_0 \wedge \alpha_1)\bigr) \wedge Q^\star = \iot_v F'_4 \qquad (\forall v \in \F_2^r).
+\]
+By Part~(a) (applied to $Q^\star$), we must have $\alpha_0 \wedge \alpha_1 = k Q^\star$ for some $k \in \F_2$. Since $(\alpha_0 \wedge \alpha_1)(p, q) = 1$, $k = 0$ is impossible, so $k = 1$ and $Q^\star = \alpha_0 \wedge \alpha_1$. Applying $\iot_{v_0}$ to both sides yields
+\[
+  c_0 \alpha_0 + c_1 \alpha_1 = \iot_{v_0} Q^\star = \iot_{v_0}(\alpha_0 \wedge \alpha_1) = 0,
+\]
+contradicting the linear independence of $\alpha_0, \alpha_1$. Hence $c_0 = c_1 = 0$, so $R'_0 = R'_1 = 0$ and $(R_0, R_1) \in \cB(W)$.
+
+\medskip
+\noindent\textbf{(c) Case $r \le 3$ (all $s \le \binom{r}{2}$).}
+When $r \le 2$, $\dim \Lambda^2(\F_2^r) \le 1$, so $s \le 1$ (trivial for $s = 0$ and covered by Part~(a) for $s = 1$). When $r = 3$, $\dim \Lambda^2(\F_2^3) = 3$, so $s \le 2$ is covered by Parts~(a)--(b), leaving only the unique maximal case $(r, s) = (3, 3)$ with basis $Q_0 = e_0^* \wedge e_1^*$, $Q_1 = e_0^* \wedge e_2^*$, $Q_2 = e_1^* \wedge e_2^*$. Here $\Lambda^4(\F_2^3) = 0$ so $F_4 = 0$, and every $R_j \in \Lambda^2(\F_2^3)$ expands uniquely as $R_j = \sum_{k=0}^2 M_{jk} Q_k$. Evaluating the single degree-$3$ coordinate $\sum_{j=0}^2 ((\iot_{e_a} R_j) \wedge Q_j)(0, 1, 2) = 0$ at $a = 0, 1, 2$ directly gives the three equations
+\[
+  M_{01} + M_{10} = 0, \qquad M_{02} + M_{20} = 0, \qquad M_{12} + M_{21} = 0,
+\]
+which hold if and only if $M \in \Sym_3(\F_2)$, i.e.\ $(R_0, R_1, R_2) \in \cB(W)$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:main}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+(a) Suppose $U = U_{\mu_W} D \in \Ck{3}(r+s)$ with $s \le 2$ or $r \le 3$. If $s = 0$, then $U_{\mu_W} = I$ and $U = D \in \SC(r)$ trivially. Otherwise $s \ge 1$ and $r \ge 2$ (since $\Lambda^2(\F_2^r) = 0$ for $r \le 1$). Multiplying $D$ by a global phase if necessary, we may assume $\theta(0) = 0$ (and $\mu_W(0, 0) = (0, 0)$ holds automatically), so Proposition~\ref{thm:quantization} quantizes $D$ to $\frac{\pi}{4}\Z \pmod{2\pi}$. By Theorem~\ref{thm:cohomology}(a)--(c), every $(r, s)$ with $s \le 2$ or $r \le 3$ satisfies $R^{(v_j)}_{vv} = 0$ and $R^{(v_j)}_{uv} = 0$, so $(R_0, \dots, R_{s-1}) \in \cZ(W)$. By Theorem~\ref{thm:vanishing}, $\cH(W) = 0$, so $(R_0, \dots, R_{s-1}) \in \cB(W)$. By Theorem~\ref{thm:cohomology}(d), $U_{\mu_W} D \in \SC(r+s)$.
+
+(b) Let $n \le 6$ and $U \in \Ck{3}(n)$. By Proposition~\ref{prop:shear-reduction}, $U = C_L U_{\mu_W} D' C_R$ for some $r, s \ge 0$ with $r + s = n \le 6$. Because $r + s \le 6$ implies $r \le 3$ or $s \le 2$ (if $r \ge 4$ and $s \ge 3$, then $r + s \ge 7$), part~(a) yields $U_{\mu_W} D' \in \SC(n)$, hence $U \in \SC(n)$. Together with the explicit seven-qubit witnesses in Theorem~\ref{thm:witnesses}, this gives $n_{\min}(3) = 7$.
+\end{proof}
+
+As an independent computational cross-check of the $n = 5$ and $n = 6$ shear regimes, Table~\ref{tab:orbits56} summarizes the exact $\Z/8\Z$ Smith-normal-form kernel audit over all ten non-trivial $\GL(r, 2)$-orbits of subspaces $W \subseteq \Lambda^2(\F_2^r)$ for $r + s \in \{5, 6\}$ (including all four $\GL(4,2)$ orbits of $2$-planes in $\Lambda^2(\F_2^4)$, with exact sizes $105 + 280 + 210 + 56 = 651$). On every orbit, the exact $\Z/8\Z$ solution space of $U_{\mu_W} D \in \Ck{3}(n)$ produces zero block violations, zero forms outside $W$, zero nonsymmetric matrices $M$, and $\dim_{\F_2} \mathrm{im}(R^{(v)}) = \binom{s+1}{2} = \dim \cB(W)$.
+
+\begin{table}[t]
+\centering
+\caption{Independent exact $\Z/8\Z$ Smith-normal-form audit over all ten non-trivial shear orbits at $n = 5$ and $n = 6$ (including all four $\GL(4,2)$ orbits of $2$-planes in $\Lambda^2(\F_2^4)$, totaling $105 + 280 + 210 + 56 = 651$ subspaces). In every case, block violations $= 0$, outside-$W$ forms $= 0$, nonsymmetric $M = 0$, $\dim\cH(W) = 0$, and $\dim\mathrm{im}(R^{(v)}) = \binom{s+1}{2}$.}
+\label{tab:orbits56}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Orbit representative $W$ & $n$ & $(r, s)$ & Size & $\dim\cB$ & $\dim\mathrm{im}(R^{(v)})$ & $\dim\cH$ & Viol. \\
+\midrule
+$[01]$ (idle control qubits $2,3$) & $5$ & $(4,1)$ & $35$ & $1$ & $1$ & $0$ & $0$ \\
+$[01 + 23]$ (rank-$4$ single form) & $5$ & $(4,1)$ & $28$ & $1$ & $1$ & $0$ & $0$ \\
+$[01,\, 02]$ & $5$ & $(3,2)$ & $7$ & $3$ & $3$ & $0$ & $0$ \\
+\midrule
+$[01]$ ($r=5$ rank-$2$) & $6$ & $(5,1)$ & $155$ & $1$ & $1$ & $0$ & $0$ \\
+$[01 + 23]$ ($r=5$ rank-$4$) & $6$ & $(5,1)$ & $868$ & $1$ & $1$ & $0$ & $0$ \\
+$[01,\, 02,\, 12]$ & $6$ & $(3,3)$ & $1$ & $6$ & $6$ & $0$ & $0$ \\
+$[01,\, 02]$ (all rank-$2$ pencil) & $6$ & $(4,2)$ & $105$ & $3$ & $3$ & $0$ & $0$ \\
+$[01,\, 23]$ (hyperbolic secant, ranks $2, 2, 4$) & $6$ & $(4,2)$ & $280$ & $3$ & $3$ & $0$ & $0$ \\
+$[01,\, 03 + 12]$ (tangent line, ranks $2, 4, 4$) & $6$ & $(4,2)$ & $210$ & $3$ & $3$ & $0$ & $0$ \\
+$[03 + 12,\, 02 + 03 + 13]$ (all rank-$4$) & $6$ & $(4,2)$ & $56$ & $3$ & $3$ & $0$ & $0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Sharpness at \texorpdfstring{$n = 7$}{n = 7}: Exact Klein-Quadric Dichotomy and Witnesses}
+\label{sec:klein}
+
+The arithmetic boundary $r + s \le 6 \implies r \le 3 \text{ or } s \le 2$ fails for the very first time at $n = 7$ with $(r, s) = (4, 3)$. At this exact threshold, the exterior syzygy cohomology $\cH(W)$ becomes nontrivial and obeys a sharp geometric dichotomy on the Klein quadric in $\mathbb{P}(\Lambda^2(\F_2^4)) \cong \mathbb{P}^5(\F_2)$.
+
+\subsection{Exact Klein-Quadric Dichotomy at \texorpdfstring{$(r, s) = (4, 3)$}{(r, s) = (4, 3)}}
+
+Identify $\Lambda^4(\F_2^4) \cong \F_2$ via the unique volume form $\vol_4 = e_0^* \wedge e_1^* \wedge e_2^* \wedge e_3^*$. The exterior product
+\[
+  \omega_{\mathrm{Pf}}(A, B) \coloneqq (A \wedge B)(0, 1, 2, 3) \in \F_2
+\]
+is a nondegenerate alternating bilinear form on the six-dimensional space $\Lambda^2(\F_2^4)$ (in the pair basis $(01, 02, 03, 12, 13, 23)$, it pairs $01 \leftrightarrow 23$, $02 \leftrightarrow 13$, and $03 \leftrightarrow 12$). A three-dimensional subspace $W \subseteq \Lambda^2(\F_2^4)$ is \emph{Lagrangian} for $\omega_{\mathrm{Pf}}$ if $A \wedge B = 0$ for all $A, B \in W$.
+
+\begin{theorem}[Exact Klein-Quadric Dichotomy at $(r, s) = (4, 3)$]
+\label{thm:klein}
+Let $W \subseteq \Lambda^2(\F_2^4)$ be any of the $\bigl[\begin{smallmatrix} 6 \\ 3 \end{smallmatrix}\bigr]_2 = 1{,}395$ three-dimensional subspaces. Then
+\[
+  \dim_{\F_2} \cH(W) =
+  \begin{cases}
+    1 & \text{if } W \text{ is Lagrangian for } \omega_{\mathrm{Pf}} \quad (135 \text{ subspaces in } 3 \text{ orbits}), \\
+    0 & \text{if } W \text{ is not Lagrangian for } \omega_{\mathrm{Pf}} \quad (1{,}260 \text{ subspaces in } 3 \text{ orbits}).
+  \end{cases}
+\]
+Furthermore, for any Lagrangian three-plane $W = \spn(Q_0, Q_1, Q_2)$, let $W^\vee = \spn(P_0, P_1, P_2) \subseteq \Lambda^2(\F_2^4)$ be any complementary Lagrangian three-plane with dual basis $P_i \wedge Q_j = \delta_{ij}\,\vol_4$. Then $(P_0, P_1, P_2) \in \cZ(W) \setminus \cB(W)$ represents the unique nontrivial cohomology class in $\cH(W)$, satisfying
+\begin{equation}
+  \label{eq:dual-cocycle}
+  \sum_{j=0}^{2} (\iot_v P_j) \wedge Q_j = \iot_v F_4 \qquad (\forall v \in \F_2^4),
+\end{equation}
+where $F_4 \in \{0, \vol_4\}$ behaves across the three Lagrangian orbits as follows:
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=1pt]
+  \item On Orbit~\#0 ($\alpha$-planes, all $Q_j$ of rank $2$): $F_4 = 0$ independently of the choice of dual Lagrangian basis $W^\vee$.
+  \item On Orbit~\#1 ($\beta$-planes, all $Q_j$ of rank $2$): $F_4 = \vol_4$ independently of the choice of dual Lagrangian basis $W^\vee$.
+  \item On Orbit~\#2 (mixed Lagrangians, containing rank-$4$ forms with $Q_j^{[2]} = \vol_4$): $F_4 \in \{0, \vol_4\}$ depends on the choice of dual Lagrangian $W^\vee$. Shifting $P_j \mapsto P_j + \sum_k S_{jk} Q_k$ ($S \in \Sym_3(\F_2)$) shifts $F_4$ by $\sum_j S_{jj} Q_j^{[2]}$; for $Q = (01, 02, 03 + 12)$, the dual basis $P = (23, 13, 03)$ gives $F_4 = \vol_4$ whereas $P' = (23, 13, 12)$ gives $F_4 = 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Under the natural action of $\GL(4, 2) \cong A_8$ on $\Lambda^2(\F_2^4)$, the $1{,}395$ three-planes partition into exactly six orbits (Table~\ref{tab:klein}), three Lagrangian (sizes $15$, $15$, $105$, totaling $135$) and three non-Lagrangian (sizes $630$, $70$, $560$, totaling $1{,}260$). Because both $\omega_{\mathrm{Pf}}$-isotropy and $\dim_{\F_2}\cH(W)$ are $\GL(4, 2)$-invariant, evaluating the $16 \times 19$ binary cocycle system~\eqref{eq:intro-cocycle} on the six orbit representatives proves the dichotomy across all $1{,}395$ subspaces. \texttt{KleinQuadric7.lean} directly verifies all $1{,}395$ three-planes in RREF without appealing to orbit transitivity: on every subspace, \texttt{auditR0Slice} tests the exact Boolean predicate \texttt{if isLag then (dh == 1) else (dh == 0)} (where \texttt{isLag} tests $\omega_{\mathrm{Pf}}(r_i, r_j) = 0$ and \texttt{dh = dimH43 r0 r1 r2}), and the theorems \texttt{klein\_chunk\_A1\_ok} through \texttt{klein\_1395\_nonlagrangian\_count} confirm that this predicate holds on all $1{,}395$ subspaces with exact counts $135$ Lagrangian and $1{,}260$ non-Lagrangian. (Note that the upper bounds $\dim_{\F_2}\cH(W) \le 1$ on Lagrangian subspaces and $\dim_{\F_2}\cH(W) = 0$ on non-Lagrangian subspaces are established by this exact $\F_2$ rank computation across all $1{,}395$ subspaces, while the nontriviality $\dim_{\F_2}\cH(W) \ge 1$ and the $F_4$ basis-shift law on Lagrangian subspaces are proved analytically below.)
+
+For any Lagrangian $W = \spn(Q_0, Q_1, Q_2)$ and any dual Lagrangian basis $(P_0, P_1, P_2)$ with $P_i \wedge Q_j = \delta_{ij}\,\vol_4$, the tuple $(P_0, P_1, P_2)$ cannot lie in $\cB(W)$ because $P_0 \notin W$ (as $P_0 \wedge Q_0 = \vol_4 \neq 0$, whereas $W$ is isotropic). Two dual Lagrangian bases $(P_j)$ and $(P'_j)$ for the same basis $(Q_j)$ satisfy $P'_j - P_j \in W^\perp = W$ and $P'_i \wedge P'_j = 0$, which holds iff $P'_j = P_j + \sum_k S_{jk} Q_k$ for a symmetric matrix $S \in \Sym_3(\F_2)$. By~\eqref{eq:deriv-identities} and $Q_j \wedge Q_k = 0$ (since $W$ is Lagrangian), this shifts $F_4$ by $\sum_{j=0}^2 S_{jj} Q_j^{[2]}$. On Orbits~\#0 and~\#1 every $Q_j$ has rank $2$, so $Q_j^{[2]} = 0$ and $F_4$ is completely independent of $W^\vee$. On Orbit~\#2, $Q_2 = 03 + 12$ has rank $4$, so $Q_2^{[2]} = \vol_4$ and toggling $S_{22} \in \F_2$ flips $F_4$ between $0$ and $\vol_4$. Direct evaluation of~\eqref{eq:dual-cocycle} on $v = e_0, e_1, e_2, e_3$ confirms:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item \emph{Orbit \#0 ($\alpha$-plane):} $Q = (01, 02, 03)$, $P = (23, 13, 12)$ yields $\sum_j (\iot_v P_j) \wedge Q_j = 0$ for all $v$ ($F_4 = 0$).
+  \item \emph{Orbit \#1 ($\beta$-plane):} $Q = (01, 02, 12)$, $P = (23, 13, 03)$ yields $\sum_j (\iot_v P_j) \wedge Q_j = \iot_v(\vol_4)$ for all $v$ ($F_4 = \vol_4$).
+  \item \emph{Orbit \#2 (mixed Lagrangian):} $Q = (01, 02, 03 + 12)$ yields $F_4 = \vol_4$ for $P = (23, 13, 03)$ and $F_4 = 0$ for $P' = (23, 13, 12) = P + (0, 0, Q_2)$.
+\end{itemize}
+Since $\dim_{\F_2}\cH(W) = 1$, every dual Lagrangian basis $(P_0, P_1, P_2)$ generates $\cH(W)$.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Complete $\GL(4,2)$ orbit classification of all $1{,}395$ three-planes $W \subseteq \Lambda^2(\F_2^4)$ at the sharp threshold $(r, s) = (4, 3)$. Every orbit has full symmetric $uv$-block nullity $0$.}
+\label{tab:klein}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}clccccc@{}}
+\toprule
+Orbit & Representative $W = \spn(Q_0, Q_1, Q_2)$ & Size & Lag. & $\dim\cH$ & Dual $P$ & $F_4$ \\
+\midrule
+\#0 & $[01,\, 02,\, 03]$ ($\alpha$-plane, rank $2$) & $15$ & Yes & $1$ & $[23,\, 13,\, 12]$ & $0$ (inv.) \\
+\#1 & $[01,\, 02,\, 12]$ ($\beta$-plane, rank $2$) & $15$ & Yes & $1$ & $[23,\, 13,\, 03]$ & $\vol_4$ (inv.) \\
+\#2 & $[01,\, 02,\, 03 + 12]$ (mixed Lag.) & $105$ & Yes & $1$ & $[23,\, 13,\, 03]$ / $[23,\, 13,\, 12]$ & $\vol_4$ / $0$ (dep.) \\
+\midrule
+\#3 & $[01,\, 02,\, 13]$ & $630$ & No & $0$ & none & n/a \\
+\#4 & $[01,\, 03 + 12,\, 02 + 03 + 13]$ & $70$ & No & $0$ & none & n/a \\
+\#5 & $[01,\, 03 + 12,\, 23]$ & $560$ & No & $0$ & none & n/a \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Explicit Seven-Qubit Witnesses and Gottesman--Mochon Equivalence}
+
+Every nontrivial cohomology representative $(P_0, P_1, P_2) \in \cZ(W) \setminus \cB(W)$ with associated $4$-form $F_4 \in \{0, \vol_4\}$ lifts directly to a real signed-permutation diagonal factor
+\[
+  D_{P, F_4} \coloneqq \diag\!\Bigl((-1)^{F_4(u) + \sum_{j=0}^2 v_j p_j(u)}\Bigr),
+\]
+where $p_j(u)$ is the quadratic form of $P_j$ and $F_4(u) = \epsilon\, u_0 u_1 u_2 u_3$ ($\epsilon \in \{0, 1\}$). Notice that $D_{P, F_4}$ is a product of $\mathrm{CCZ}$ gates (plus a single $\mathrm{CCCZ}_{0,1,2,3}$ gate when $\epsilon = 1$). Both $U_{\mu_W}$ and $D_{P, F_4}$ are individually semi-Clifford, yet their product fails to be semi-Clifford.
+
+\begin{theorem}[Seven-Qubit Witnesses Across All Lagrangian Orbits and Gottesman--Mochon Equivalence]
+\label{thm:witnesses}
+For each of the three Lagrangian orbits in Table~\ref{tab:klein} and any dual Lagrangian representative $(P_0, P_1, P_2)$ with its associated $F_4 \in \{0, \vol_4\}$ from Theorem~\ref{thm:klein}, let $U \coloneqq U_{\mu_W} D_{P, F_4} \in \mathrm{U}(2^7)$. Then:
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+  \item $U$ is a real signed permutation of exact order $4$ belonging to $\Ck{3}(7)$, while $U^\dagger \notin \Ck{3}(7)$.
+  \item Its symplectic kernel is exactly $\ker\Phi_U = \spn\{Z_0, Z_1, Z_2, Z_3\}$, of dimension $4 < 7$. By Lemma~\ref{lem:lagrangian-sc}, $U \notin \SC(7)$.
+  \item On the $\alpha$-plane orbit (Orbit~\#0, $F_4 = 0$), $U_7^\star \coloneqq U_{\#0}$ is the compact six-gate circuit
+  \begin{equation}
+    \label{eq:u7star}
+    U_7^\star = \mathrm{TOF}_{0,1 \to 4}\,\mathrm{TOF}_{0,2 \to 5}\,\mathrm{TOF}_{0,3 \to 6}\,
+    \mathrm{CCZ}_{2,3,4}\,\mathrm{CCZ}_{1,3,5}\,\mathrm{CCZ}_{1,2,6}.
+  \end{equation}
+  Conjugating $U_7^\star$ by the three-CNOT Clifford $C \coloneqq \mathrm{CNOT}_{4 \to 1}\,\mathrm{CNOT}_{5 \to 2}\,\mathrm{CNOT}_{6 \to 3}$ recovers the seven-gate Gottesman--Mochon unitary (Beigi and Shor~\cite{BeigiShor2010}, Section~1.1, written as an operator product with the four $\mathrm{CCZ}$ gates on triples $\{2,3,4\},\{1,3,5\},\{1,2,6\},\{4,5,6\}$ acting first on $|x\rangle$, followed on the left by three controlled-swap gates on control~$0$ exchanging pairs $(1,4),(2,5),(3,6)$) identically on all $128$ basis states:
+  \begin{equation}
+    \label{eq:gm-conj}
+    C U_7^\star C = \mathrm{CSWAP}_{0;\,1,4}\,\mathrm{CSWAP}_{0;\,2,5}\,\mathrm{CSWAP}_{0;\,3,6}\,
+    \mathrm{CCZ}_{2,3,4}\,\mathrm{CCZ}_{1,3,5}\,\mathrm{CCZ}_{1,2,6}\,\mathrm{CCZ}_{4,5,6} = G_{\mathrm{GM}}.
+  \end{equation}
+  Moreover, on Orbit~\#2 with $P' = (23, 13, 12)$ ($F_4 = 0$), $U_7^{\mathrm{mixed}, 0}$ provides a second $\mathrm{CCCZ}$-free witness in $\Ck{3}(7) \setminus \SC(7)$ with seven Toffoli/$\mathrm{CCZ}$ gates.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{Part (a).}
+Both $U_{\mu_W}$ and $D_{P, F_4}$ are real involutions, so $U^\dagger = D_{P, F_4} U_{\mu_W}$, and $U^2 = U_{\mu_W} D_{P, F_4} U_{\mu_W} D_{P, F_4}$ is diagonal with Boolean phase $\psi_2(u) = \sum_{j=0}^2 q_j(u) p_j(u) \pmod 2$. For \emph{any} dual Lagrangian basis $(P_0, P_1, P_2)$ satisfying $P_j \wedge Q_j = \vol_4$, the coefficient of the quartic monomial $u_0 u_1 u_2 u_3$ in the Boolean product $q_j(u) p_j(u)$ is precisely the sum over complementary pairs $(Q_j)_{ab}(P_j)_{cd} = (Q_j \wedge P_j)(0,1,2,3) = \omega_{\mathrm{Pf}}(Q_j, P_j) = 1 \pmod 2$. Summing over $j = 0, 1, 2$ therefore gives a universal quartic coefficient $3 \equiv 1 \pmod 2$ in $\psi_2(u)$ across all $135$ Lagrangian three-planes and every choice of dual basis $W^\vee$. (Concretely, on the four representatives of Table~\ref{tab:klein}: $U_7^{\star 2} = \mathrm{CCCZ}_{0,1,2,3}$ on Orbit~\#0; $U_7^{\beta 2} = \mathrm{CCCZ}_{0,1,2,3}$ on Orbit~\#1; $U_7^{\mathrm{mixed}\,2} = \mathrm{CZ}_{0,3}\,\mathrm{CCCZ}_{0,1,2,3}$ and $(U_7^{\mathrm{mixed},0})^2 = \mathrm{CZ}_{1,2}\,\mathrm{CCCZ}_{0,1,2,3}$ on Orbit~\#2.)
+
+Consequently $U^2 \neq I$ while $U^4 = (U^2)^2 = I$ (exact order $4$). Moreover, $U^\dagger = U \cdot U^2$, so conjugating $X_0$ by $U^\dagger$ gives $U^\dagger X_0 U = (U X_0 U^\dagger)\,\diag\bigl((-1)^{\Delta_{u_0}\psi_2(u)}\bigr)$. Because $\psi_2(u)$ has quartic term $u_0 u_1 u_2 u_3$, its difference $\Delta_{u_0}\psi_2(u)$ contains the cubic monomial $u_1 u_2 u_3$, so $\Delta \coloneqq \diag((-1)^{\Delta_{u_0}\psi_2(u)}) \notin \Ck{2}(7)$ by Lemma~\ref{lem:diag-clifford}. Since $U X_0 U^\dagger \in \Ck{2}(7)$ and $\Ck{2}(7)$ is a group, $U^\dagger X_0 U \in \Ck{2}(7)$ would force $\Delta = (U X_0 U^\dagger)^\dagger (U^\dagger X_0 U) \in \Ck{2}(7)$, a contradiction; hence $U^\dagger \notin \Ck{3}(7)$. Membership $U \in \Ck{3}(7)$ holds because $U Z_{u_a} U^\dagger = Z_{u_a}$, $U Z_{v_j} U^\dagger = Z_{v_j}(-1)^{q_j(u)} \in \Ck{2}(7)$, $U X_{v_j} U^\dagger = X_{v_j}(-1)^{p_j(u)} \in \Ck{2}(7)$, and for every control bit $u_a$, the degree-$3$ part of $f_{u_a}(u, v)$ is $\iot_{e_a} F_4 + \sum_{j=0}^2 (\iot_{e_a} P_j) \wedge Q_j = 0$ by~\eqref{eq:dual-cocycle}, leaving a purely quadratic phase and affine permutation (hence in $\Ck{2}(7)$).
+
+\medskip
+\noindent\textbf{Part (b).}
+First, $U Z_a U^\dagger = Z_a \in \Pn$ for $a \in \{0, 1, 2, 3\}$, so $V_0 \coloneqq \spn\{Z_0, Z_1, Z_2, Z_3\} \subseteq \ker\Phi_U$. To prove equality, let $g = X^x X_v^y Z_v^z$ be any Pauli generator outside $V_0$ with $(x, y, z) \in \F_2^4 \times \F_2^3 \times \F_2^3$ not all zero, and suppose $\Phi_U(g) = I_{14}$.
+
+For the six target generators $B = \{X_4, X_5, X_6, Z_4, Z_5, Z_6\}$, we have
+\[
+  \Phi_U(X_{4+j}) = \begin{pmatrix} I_7 & 0 \\ \widetilde{P}_j & I_7 \end{pmatrix}, \qquad
+  \Phi_U(Z_{4+j}) = \begin{pmatrix} I_7 & 0 \\ \widetilde{Q}_j & I_7 \end{pmatrix},
+\]
+where $\widetilde{P}_j, \widetilde{Q}_j$ are supported solely in the $4 \times 4$ control block (hence $\Phi_U(X_v^y Z_v^z)$ fixes every vector in $V_1 = \spn\{Z_0, \dots, Z_3, X_4, \dots, X_6, Z_4, \dots, Z_6\}$ and acts as the identity modulo $V_0$). Therefore $\Phi_U(g) = \Phi_U(X^x)\,\Phi_U(X_v^y Z_v^z) = I_{14}$ implies $\Phi_U(X^x) \equiv I_{14} \pmod{V_0}$.
+
+We compute $U X^x U^\dagger$ directly on $|u, v\rangle$ for arbitrary $x \in \F_2^4$:
+\[
+  U X^x U^\dagger |u, v\rangle
+  = (-1)^{\Delta_x F_4(u) + \sum_{j=0}^2 (v_j \oplus q_j(u))\,\Delta_x p_j(u)}\,
+    \bigl|u \oplus x,\; v \oplus \Delta_x q(u)\bigr\rangle,
+\]
+where $\Delta_x q_j(u) = (\iot_x Q_j)(u) + q_j(x)$ and $\Delta_x p_j(u) = (\iot_x P_j)(u) + p_j(x)$. Its symplectic matrix is $S(U X^x U^\dagger) = \bigl(\begin{smallmatrix} A_x & 0 \\ A_x^T R^{(x)} & A_x^T \end{smallmatrix}\bigr)$, where $A_x = \bigl(\begin{smallmatrix} I_4 & 0 \\ L_x & I_3 \end{smallmatrix}\bigr)$ has $(L_x)_{j, b} = (\iot_x Q_j)(e_b)$, and the $(u, v)$-block of $R^{(x)}$ comes directly from the bilinear cross-term $\sum_{j=0}^2 v_j (\iot_x P_j)(u)$ in the phase exponent: $(R^{(x)}_{uv})_{b, j} = (\iot_x P_j)(e_b)$. Now impose $\Phi_U(X^x) \equiv I_{14} \pmod{V_0}$:
+\begin{enumerate}[label=(\arabic*),leftmargin=*,itemsep=1pt]
+  \item Looking at the $X$-coordinates modulo $V_0$ forces $A_x = I_7$, hence $L_x = 0$, i.e.\ $\iot_x Q_j = 0$ for all $j = 0, 1, 2$.
+  \item With $A_x = I_7$, the lower-left block of $\Phi_U(X^x)$ is simply $R^{(x)}$. Because $V_0 = \spn\{Z_0, \dots, Z_3\}$ only quotients out the $Z_u$ rows while leaving the $Z_v$ rows untouched, the $X_u \to Z_v$ subblock $(R^{(x)}_{uv})^T$ must vanish identically: $(\iot_x P_j)(e_b) = 0$ for all $j = 0, 1, 2$ and $b = 0, \dots, 3$, i.e.\ $\iot_x P_j = 0$.
+  \item Because $W \oplus W^\vee = \Lambda^2(\F_2^4)$ is a direct sum of complementary Lagrangian subspaces, $\{Q_0, Q_1, Q_2, P_0, P_1, P_2\}$ is a basis of $\Lambda^2(\F_2^4)$. Thus $\iot_x \Omega = 0$ for every $\Omega \in \Lambda^2(\F_2^4)$, forcing $x = 0$.
+\end{enumerate}
+Finally, with $x = 0$, the condition $\Phi_U(X_v^y Z_v^z) = I_{14}$ reduces to $\sum_{j=0}^2 y_j P_j + \sum_{j=0}^2 z_j Q_j = 0$ in $\Lambda^2(\F_2^4)$. By linear independence of the basis $\{Q_0, Q_1, Q_2, P_0, P_1, P_2\}$, we obtain $y = z = 0$. Hence $\ker\Phi_U = V_0$ has exact dimension $4 < 7$, so $U \notin \SC(7)$ by Lemma~\ref{lem:lagrangian-sc}.
+
+\medskip
+\noindent\textbf{Part (c).}
+Identity~\eqref{eq:gm-conj} follows directly on any computational basis state $|u_0, u_1, u_2, u_3, v_0, v_1, v_2\rangle$: $C$ maps $(u_1, u_2, u_3) \mapsto (u_1 \oplus v_0, u_2 \oplus v_1, u_3 \oplus v_2)$; applying $\mathrm{TOF}_{0,1 \to 4}\mathrm{TOF}_{0,2 \to 5}\mathrm{TOF}_{0,3 \to 6}$ followed by $C$ again swaps $(u_{1+j}, v_j)$ precisely when $u_0 = 1$ (giving the three $\mathrm{CSWAP}$ gates); and expanding the three $\mathrm{CCZ}$ phases under $u_{1+j} \mapsto u_{1+j} \oplus v_j$ gives
+\begin{align*}
+  (u_2 \oplus v_1)(u_3 \oplus v_2) v_0 &+ (u_1 \oplus v_0)(u_3 \oplus v_2) v_1 + (u_1 \oplus v_0)(u_2 \oplus v_1) v_2 \\
+  &\equiv u_2 u_3 v_0 + u_1 u_3 v_1 + u_1 u_2 v_2 + 3 v_0 v_1 v_2 \\
+  &\equiv u_2 u_3 v_0 + u_1 u_3 v_1 + u_1 u_2 v_2 + v_0 v_1 v_2 \pmod 2,
+\end{align*}
+producing all four $\mathrm{CCZ}$ gates of $G_{\mathrm{GM}}$ (the cubic cross terms such as $u_1 v_1 v_2$ cancel in pairs modulo $2$). All four witnesses $U_7^\star, U_7^\beta, U_7^{\mathrm{mixed}}, U_7^{\mathrm{mixed},0}$ and identity~\eqref{eq:gm-conj} are also independently kernel-verified on all $128$ basis states in \texttt{KleinQuadric7.lean}.
+\end{proof}
+
+\begin{remark}[Structural Mechanism Behind $n_{\min}(3) = 7$]
+In every regime where $R^{(v_j)}_{uv} = 0$ holds (including all $n \le 6$ and all $(r, s) = (4, 3)$), a nontrivial cohomology class in $\cH(W)$ is \emph{necessary} for $U_{\mu_W} D \in \Ck{3}(r+s)$ to fail to be semi-Clifford (by the sufficiency of coboundaries in Theorem~\ref{thm:cohomology}(d)). Because $\cH(W) = 0$ whenever $r \le 3$ or $s \le 2$ (Theorem~\ref{thm:vanishing}), no non-semi-Clifford shear-diagonal gate can arise for $r + s \le 6$. At $(r, s) = (4, 3)$, $\dim \Lambda^2(\F_2^4) = 6 = 2s$ is the minimal dimension in which a $3$-dimensional isotropic subspace $W$ admits a complementary $3$-dimensional dual $W^\vee$ spanning $\Lambda^2(\F_2^4)$, and Theorem~\ref{thm:witnesses} shows that every such Lagrangian pair lifts to a concrete non-semi-Clifford gate in $\Ck{3}(7) \setminus \SC(7)$. (For larger parameters with $r \ge 5$ and $s \ge 3$, characterizing when $R^{(v_j)}_{uv}$ can be nonzero, or whether every nontrivial class in $\cH(W)$ forces non-semi-Cliffordness, remains an interesting open direction.)
+\end{remark}
+
+\section{Computational and Formal Verification Ledger}
+\label{sec:verification}
+
+Every algebraic core theorem and finite enumeration in this paper is backed by three publicly reproducible verification layers in the MIT-licensed repository\\
+\texttt{lluiseriksson/clifford-hierarchy-nmin7-syzygy} (tag \texttt{v1.0.0}):
+
+\begin{enumerate}[leftmargin=*,itemsep=3pt]
+  \item \textbf{Layer 1: Pure-Init Lean 4.36.0 Formalization ($97$ public theorems, $2{,}360$ lines across five modules).}
+  Comprises $40$ audited headline theorems and $57$ public helper lemmas (plus $2$ private Boolean helpers) across the five files in \texttt{CliffordNMin7/} (plus the $4$-line root import \texttt{CliffordNMin7.lean}), built via \texttt{lake build --wfail} with zero Mathlib dependencies, zero \texttt{sorry}, zero \texttt{native\_decide}, and zero \texttt{Classical.choice}. Running \texttt{lake env lean} on \texttt{AuditAxioms.lean} confirms that all $40$ headline theorems depend strictly on $\{\texttt{propext}, \texttt{Quot.sound}\}$ (with the phase-quantization theorems and $s=1$ Cartan lemma using \emph{no axioms at all}):
+  \begin{itemize}[leftmargin=*,itemsep=1pt]
+    \item \texttt{PhaseQuantization.lean} ($4$ headline theorems, $22$ group-algebra helper lemmas): abstract additive abelian group torsion core of Proposition~\ref{thm:quantization} (zero axioms).
+    \item \texttt{ExteriorSyzygy.lean} ($13$ headline theorems, $27$ public helper lemmas, $2$ private Boolean helpers): universal all-$r$, all-$s$ exterior algebra over $\F_2$, divided-power and Leibniz identities~\eqref{eq:deriv-identities}, linear-algebra steps of $R_{vv} = 0$ and coboundary-to-Lagrangian isotropy, constructive Cartan's lemma ($s = 1, 2$), rank-$2$ alternating $2$-form lemma, weight-$\le 2$ base-point lemma, universal $uv$-block rigidity for $s = 1$ and $s = 2$, and universal cohomology vanishing $\cH(W) = 0$ for $s = 1$, $s = 2$, and $(r, s) = (3, 3)$.
+    \item \texttt{KleinQuadric7.lean} ($18$ headline theorems, $2$ partition lemmas): direct $128$-state kernel verification of $U_7^\star$, $U_7^\beta$, $U_7^{\mathrm{mixed}}$, and $U_7^{\mathrm{mixed},0}$ (unitarity, exact order $4$, $U^\dagger \notin \Ck{3}(7)$, all $14$ Pauli conjugates affine-quadratic Cliffords, $\dim\ker\Phi_U = 4 < 7$), exact identity~\eqref{eq:gm-conj} against our bit-level encoding \texttt{gottesmanMochon7}, all six $\GL(4,2)$ orbit representatives, and exhaustive kernel verification of the Klein-quadric dichotomy (\texttt{isLag == (dimH43 == 1)}) via a unique reduced-row-echelon (RREF) pivot-triple enumerator over all $\binom{6}{3} = 20$ pivot triples partitioned into $9$ chunks (summing to $1{,}395$ distinct three-planes $= 135$ Lagrangian $+ 1{,}260$ non-Lagrangian).
+    \item \texttt{Staircase6.lean} ($5$ headline theorems, $6$ per-orbit lemmas): rank-$6$ pairwise isotropy of the five six-qubit CSS subgroups $L_0, \dots, L_4$, full symmetric $uv$-block rigidity ($\ell_{j,k} = \ell_{k,j}$ with zero extra assumptions) at $(3, 3)$ and on the six $\GL(4,2)$ orbit representatives at $(4, 3)$, the arithmetic covering $r + s \le 6 \implies r \le 3 \lor s \le 2$, and the combined finite-certificate conjunction \texttt{n\_min\_eq\_seven\_certificate}.
+  \end{itemize}
+
+  \item \textbf{Layer 2: Zero-Float Exact Integer Python Verifier (\texttt{scripts/verify\_zero\_float.py}).}
+  Audited by \texttt{scripts/check\_ast\_zero\_float.py} to have $\mathrm{AST} = (0, 0, 0)$ (zero float literals, zero floating-point calls, zero \texttt{numpy}/\texttt{scipy} imports). Produces the deterministic certificate \texttt{certs/exact\_certificate.json} with digests:
+  \begin{center}
+    \footnotesize
+    Payload \texttt{SHA-256}: \texttt{544b602e129f05f74221ac332ce462f9483f257e57b662ef320486764c84d14a}\\
+    File \texttt{SHA-256}: \texttt{4cbecb1abb99f5b866e45cf2c3f31cacd796cd308468b0eaf937fd74936199d6}
+  \end{center}
+  verifying:
+  \begin{itemize}[leftmargin=*,itemsep=1pt]
+    \item Exact $\Z/8\Z$ Smith-normal-form kernels and full symmetric $uv$-rigidity on all ten shear orbits at $n = 5$ and $n = 6$ (Table~\ref{tab:orbits56}) and exact $\GL(4,2)$ orbit decompositions ($651$ two-planes and $1{,}395$ three-planes);
+    \item Exhaustive verification of all $2^{20} = 1{,}048{,}576$ six-qubit staircase permutations ($10$ valid prefix staircases on qubits $0..3$, $136$ on qubits $0..4$, and $6{,}640$ full six-qubit staircases in $\Ck{3}(6) = 6{,}026$ mismatch-free $+ 614$ mismatched, with all $614/614$ stabilized by the five explicit CSS Lagrangians $L_0, \dots, L_4$ with coverage counts $[60, 392, 56, 56, 50]$);
+    \item Direct $128 \times 128$ signed-permutation checks of all four witnesses $U_7^\star$, $U_7^\beta$, $U_7^{\mathrm{mixed}}$, $U_7^{\mathrm{mixed},0}$ (including symplectic image size $|\mathrm{im}\,\Phi_U| = 2^{14-4} = 1{,}024$) and $C U_7^\star C = G_{\mathrm{GM}}$;
+    \item Higher-$r$ sanity checks confirming $\dim\cH(W) = 0$ on canonical Kronecker pencils for $s = 1$ ($r = 4, \dots, 7$) and $s = 2$ ($r = 5, 6$).
+  \end{itemize}
+
+  \item \textbf{Layer 3: $85$-Digit Complex Interval Arithmetic (\texttt{scripts/verify\_mpmath\_iv.py}).}
+  Independently constructs both the signed-permutation witness $U_7^\star$ and its non-rational $\pi/4$-phase product $U_7^\star T_0$ (whose entries involve $e^{i\pi/4} = (1+i)/\sqrt{2}$) as $128 \times 128$ complex interval matrices at $85$ decimal digits (\texttt{mpmath.iv}), verifying unitarity and all $14 \times 14 = 196$ third-level Clifford conjugations with rigorous interval enclosures. The full test suite passes cleanly under \texttt{pytest -W error}.
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Explicit Scope of Formalization and External Dependencies.}
+To avoid any overstatement of formal coverage, we summarize the exact boundary between external citations, paper proofs, and Lean~4 machine checks:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \emph{Published external inputs:} Proposition~\ref{prop:shear-reduction} uses Beigi and Shor~\cite{BeigiShor2010} (Theorem~1.1: $\Ck{3}(n) \subseteq \GSC(n)$) and He, Robitaille, and Tan~\cite{HRT2026} (Theorem~4.2 of \texttt{arXiv:2410.11818}: reduction of any third-level permutation to staircase form up to Clifford permutations).
+  \item \emph{Paper-proved bridges (not formalized as Hilbert-space operator semantics in Lean~4):} The Lean library works directly with abstract abelian groups, $\F_2$ exterior forms, and $128$-state signed permutations rather than $\mathrm{U}(2^n)$ matrices. Accordingly, Lemma~\ref{lem:lagrangian-sc} ($\SC(n)$ iff Lagrangian in $\ker\Phi_U$), Lemma~\ref{lem:monomial-split}, Lemma~\ref{lem:css-shear}, Lemma~\ref{lem:diag-clifford}, the block-intertwining derivation of Theorem~\ref{thm:cohomology}(a), the $\Z/8\Z$ integration and degree-$3$ extraction of Theorem~\ref{thm:cohomology}(c), the correspondence between \texttt{extractAffineQuad7}/\texttt{cliffordSympFast} and $\Ck{2}(7)$ symplectic matrices, the correspondence between the bitmask function \texttt{dimH43} and Definition~\ref{def:cohomology}, the $\GL(4,2) \times \GL(3,2)$-equivariance of the $(4,3)$ $uv$-rigidity system, and faithfulness of our bit-level encoding \texttt{gottesmanMochon7} to the gate of~\cite{BeigiShor2010} are established analytically in the paper (and cross-checked on concrete matrices in Python).
+  \item \emph{Machine-checked in pure-\texttt{Init} Lean~4.36.0:} All abstract phase-quantization torsion theorems, all universal all-$r$ exterior-algebraic identities and vanishing theorems (Theorems~\ref{thm:vanishing}(a)--(c), universal $uv$-rigidity for $s = 1, 2$, and coboundary-to-Lagrangian isotropy), the five CSS six-qubit Lagrangians, symmetric $uv$-rigidity on $(3, 3)$ and the six $(4, 3)$ orbit representatives, the full $1{,}395$-subspace Klein-quadric dichotomy ($135$ vs.\ $1{,}260$), and the $128$-state signed-permutation witness checks for $U_7^\star, U_7^\beta, U_7^{\mathrm{mixed}}, U_7^{\mathrm{mixed},0}$ and~\eqref{eq:gm-conj}.
+\end{itemize}
+
+\begin{thebibliography}{99}
+
+\bibitem{AC2025}
+J.~T. Anderson, A.~Connelly, and M.~Lovejoy-Johnson,
+\emph{Affine equivalence in the Clifford hierarchy},
+arXiv:2507.14370 (2025).
+
+\bibitem{BeigiShor2010}
+S.~Beigi and P.~W. Shor,
+\emph{$\mathcal{C}_3$, semi-Clifford and generalized semi-Clifford operations},
+Quantum Information and Computation \textbf{10} (2010), 41--59,
+arXiv:0810.5108.
+
+\bibitem{CuiGottesmanKrishna2017}
+S.~X. Cui, D.~Gottesman, and A.~Krishna,
+\emph{Diagonal gates in the Clifford hierarchy},
+Physical Review A \textbf{95} (2017), 012329.
+
+\bibitem{dSL2026}
+N.~de~Silva and O.~Lautsch,
+\emph{The generalised semi-Clifford conjecture is false},
+arXiv:2609.11903 (2026).
+
+\bibitem{GottesmanChuang1999}
+D.~Gottesman and I.~L. Chuang,
+\emph{Demonstrating the viability of universal quantum computation using teleportation and single-qubit operations},
+Nature \textbf{402} (1999), 390--393.
+
+\bibitem{HRT2026}
+Z.~He, L.~Robitaille, and X.~Tan,
+\emph{Permutation gates in the third level of the Clifford hierarchy},
+preprint arXiv:2410.11818 (October 2024; theorem numbers Theorem~4.2, Corollary~3.7, Lemma~5.2, Lemma~5.3, and Theorem~5.4 cited from this version); see also the follow-up preprint \emph{Characterization of permutation gates in the third level of the Clifford hierarchy}, arXiv:2510.04993 (October 2025) and its conference version in \emph{21st Conference on the Theory of Quantum Computation, Communication and Cryptography (TQC 2026)},
+LIPIcs \textbf{389} (2026), 2:1--2:17,
+doi:10.4230/LIPIcs.TQC.2026.2.
+
+\bibitem{HuLiangCalderbank2021}
+J.~Hu, Q.~Liang, and R.~Calderbank,
+\emph{Climbing the diagonal Clifford hierarchy},
+preprint arXiv:2110.11923 (2021).
+
+\bibitem{WangZhang2026}
+R.~T. Wang and B.~Z. Zhang,
+\emph{When is the Clifford hierarchy generalized semi-Clifford?},
+arXiv:2610.06402 (October 2026; establishes inter alia that $\mathcal{C}_k(n) \subseteq \mathrm{SC}(n)$ if and only if $k \le 2$, $n \le 2$, or $k = 3$ and $n \le 6$).
+
+\bibitem{ZCC2008}
+B.~Zeng, X.~Chen, and I.~L. Chuang,
+\emph{Semi-Clifford operations, structure of $\mathcal{C}_k$ hierarchy, and gate complexity for fault-tolerant quantum computation},
+Physical Review A \textbf{77} (2008), 042313,
+arXiv:0712.2084.
+
+\end{thebibliography}
+
+\end{document}
